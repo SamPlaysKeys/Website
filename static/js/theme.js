@@ -36,6 +36,7 @@
   }).filter(function (t) { return t.section; });
 
   if (targets.length) {
+    var suppressUntil = 0;
     function setActive(target) {
       targets.forEach(function (t) {
         var active = t === target;
@@ -49,6 +50,7 @@
       });
     }
     function syncFromScroll() {
+      if (Date.now() < suppressUntil) return;
       var vh = window.innerHeight;
       var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
       var docH = Math.max(document.documentElement.scrollHeight || 0, document.body.scrollHeight || 0);
@@ -70,10 +72,17 @@
     }
     document.addEventListener('scroll', syncFromScroll, { passive: true, capture: true });
     targets.forEach(function (t) {
-      t.link.addEventListener('click', function () { setActive(t); });
+      t.link.addEventListener('click', function () {
+        suppressUntil = Date.now() + 800;
+        setActive(t);
+      });
     });
     var hashed = targets.filter(function (t) { return '#' + t.section.id === location.hash; })[0];
     setActive(hashed || targets[0]);
-    if (hashed) hashed.section.scrollIntoView();
+    if (hashed) {
+      suppressUntil = Date.now() + 800;
+      setActive(hashed);
+      hashed.section.scrollIntoView();
+    }
   }
 })();
