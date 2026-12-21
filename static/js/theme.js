@@ -27,4 +27,41 @@
   if (nav && activeSub) {
     nav.scrollTop = Math.max(0, activeSub.offsetTop - nav.clientHeight / 2);
   }
+
+  // Speaking page: keep the sidebar anchor lit for the section in view.
+  var anchorLinks = Array.prototype.slice.call(document.querySelectorAll('.shell-nav .nav-sub a[href*="#"]'));
+  var targets = anchorLinks.map(function (a) {
+    var id = a.getAttribute('href').split('#')[1];
+    return { link: a, section: id && document.getElementById(id) };
+  }).filter(function (t) { return t.section; });
+
+  if (targets.length) {
+    function setActive(target) {
+      targets.forEach(function (t) {
+        var active = t === target;
+        t.link.classList.toggle('is-active', active);
+        if (active) {
+          t.link.setAttribute('aria-current', 'location');
+          if (nav) nav.scrollTop = Math.max(0, t.link.offsetTop - nav.clientHeight / 2);
+        } else {
+          t.link.removeAttribute('aria-current');
+        }
+      });
+    }
+    function syncFromScroll() {
+      var line = window.innerHeight - 120;
+      var current = targets[0];
+      targets.forEach(function (t) {
+        if (t.section.getBoundingClientRect().top <= line) current = t;
+      });
+      setActive(current);
+    }
+    document.addEventListener('scroll', syncFromScroll, { passive: true, capture: true });
+    targets.forEach(function (t) {
+      t.link.addEventListener('click', function () { setActive(t); });
+    });
+    var hashed = targets.filter(function (t) { return '#' + t.section.id === location.hash; })[0];
+    setActive(hashed || targets[0]);
+    if (hashed) hashed.section.scrollIntoView();
+  }
 })();

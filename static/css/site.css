@@ -210,6 +210,7 @@ html.pf-v6-theme-dark .speaker-banner { background: linear-gradient(120deg, #5b2
 .speaker-intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1rem; margin-bottom: 2rem; }
 .speaker-side { display: grid; gap: 1rem; align-content: start; }
 .speaker-bio .pf-v6-c-card__body p { color: var(--muted); }
+.speaker-intro, .speaker-section { scroll-margin-top: 4.5rem; }
 .speaker-section { margin-top: 2rem; }
 .section-heading { font-size: 1.35rem; margin: 0 0 1rem; }
 .talk-card .pf-v6-c-card__title h3 { font-size: 1.05rem; margin: 0.6rem 0; }

@@ -40,6 +40,7 @@
         <div class="pf-v6-c-card__body">{{ .summary }}</div>
         {{ with .link }}<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ . }}">Session details ↗</a></div>{{ end }}
         {{ with .extra_link }}<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ . }}">{{ $talk.extra_label | default "Resource" }} ↗</a></div>{{ end }}
+        {{ with $talk.internal_link }}<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ . | relURL }}">Read the write-up →</a></div>{{ end }}
       </article>
     {{ end }}
   </div>

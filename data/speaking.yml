@@ -30,6 +30,10 @@ talks:
     link: https://sessionize.com/s/samplayskeys/from-burden-to-solution-reframing-multifactor-auth/158357
     extra_label: "Talk outline (PDF)"
     extra_link: https://samplayskeys.com/shared/2025/Reframing_MFA.pdf
+  - title: "Securing Your Environment: OpenBao x Tailscale"
+    area: Security
+    summary: "A hands-on session on pairing OpenBao's dynamic secrets with Tailscale's identity-aware network to lock down lab and homelab environments without scattering credentials."
+    internal_link: /blog/p/openbao-and-tailscale/
   - title: "How To Think Like A Developer"
     area: Development
     with: "Caleb Xu, Senior Software Engineer at Red Hat"
