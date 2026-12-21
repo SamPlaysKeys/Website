@@ -11,6 +11,7 @@
   --nav-muted: #8195b0;
   --page-bg: #f3f6fa;
   --panel-bg: #ffffff;
+  --card-title-bg: #f4f7fb;
   --text: #1c2434;
   --muted: #5b6b80;
   --border: #dfe5ee;
@@ -27,6 +28,7 @@ html.pf-v6-theme-dark {
   --sidebar-active: #1b2a42;
   --page-bg: #0f1520;
   --panel-bg: #18212f;
+  --card-title-bg: #1d2837;
   --text: #e7edf6;
   --muted: #a3b2c6;
   --border: #2a374b;
@@ -167,7 +169,14 @@ body { background: var(--page-bg); color: var(--text); overflow-x: hidden; }
 }
 .entry-grid .pf-v6-c-card:nth-child(3n+2) { border-top-color: var(--teal); }
 .entry-grid .pf-v6-c-card:nth-child(3n+3) { border-top-color: #a78bfa; }
-.pf-v6-c-card__title h2 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.pf-v6-c-card__title {
+  margin: -1.25rem -1.25rem 1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--card-title-bg);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0.35rem 0.35rem 0 0;
+}
+.pf-v6-c-card__title h2 { font-size: 1.1rem; margin: 0; }
 .pf-v6-c-card__title h2 a { color: var(--text); text-decoration: none; }
 .pf-v6-c-card__title h2 a:hover { color: var(--accent-strong); }
 .pf-v6-c-card__body { color: var(--muted); overflow-wrap: anywhere; }
@@ -200,7 +209,7 @@ html.pf-v6-theme-dark .speaker-banner { background: linear-gradient(120deg, #5b2
 .speaker-intro, .speaker-section { scroll-margin-top: 4.5rem; }
 .speaker-section { margin-top: 2rem; }
 .section-heading { font-size: 1.35rem; margin: 0 0 1rem; }
-.talk-card .pf-v6-c-card__title h3 { font-size: 1.05rem; margin: 0.6rem 0; }
+.talk-card .pf-v6-c-card__title h3 { font-size: 1.05rem; margin: 0; }
 .talk-card .pf-v6-c-card__body { font-size: 0.9rem; }
 .talk-with { color: var(--muted); font-size: 0.82rem; margin: 0 0 0.5rem; }
 .talk-area {
