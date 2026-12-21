@@ -4,7 +4,6 @@
   <h1>{{ .Title }}</h1>
   {{ with .Date }}<p class="post-date">{{ .Format "January 2, 2006" }}</p>{{ end }}
 </div>
-{{ if eq .Section "blog" }}{{ partial "category-chips.html" . }}{{ end }}
 <article class="pf-v6-c-content article">
   {{ .Content }}
   <p class="back-link"><a href="{{ .Parent.RelPermalink | relURL }}">← Back to {{ .Parent.Title }}</a></p>

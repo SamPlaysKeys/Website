@@ -4,7 +4,6 @@
   <h1>{{ .Title }}</h1>
   {{ with .Content }}<p>{{ . | plainify | truncate 220 }}</p>{{ end }}
 </div>
-{{ partial "category-chips.html" . }}
 <div class="card-grid entry-grid">
   {{ range sort .Pages "Date" "desc" }}
     <article class="pf-v6-c-card entry-card">
