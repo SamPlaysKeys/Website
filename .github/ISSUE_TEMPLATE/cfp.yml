@@ -1,0 +1,56 @@
+name: CFP opportunity
+description: Add a Call For Papers / Call For Presentations to the tracker at samplayskeys.com/cfp
+title: "CFP: "
+labels: ["cfp"]
+body:
+  - type: input
+    id: event
+    attributes:
+      label: Event name
+      placeholder: "Example Conference 2026"
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      description: "Submission deadline used for sorting. Format YYYY-MM-DD on its own line."
+      placeholder: "2026-03-14"
+    validations:
+      required: true
+  - type: input
+    id: eventdate
+    attributes:
+      label: Event date
+      description: "When the event happens, if known."
+      placeholder: "2026-06-10"
+    validations:
+      required: false
+  - type: input
+    id: submission
+    attributes:
+      label: Submission link
+      description: "The CFP page where the talk proposal goes."
+      placeholder: "https://example.com/cfp"
+    validations:
+      required: false
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: "Use todo for anything that still needs a submission."
+      options:
+        - todo
+        - submitted
+        - declined
+        - accepted
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: "Themes, notes, or anything worth remembering."
+    validations:
+      required: false

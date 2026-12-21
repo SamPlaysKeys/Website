@@ -1,6 +1,6 @@
 # samplayskeys.com
 
-One Hugo site for the main pages, the blog, and the CTF calendar. Deployed to GitHub Pages at <https://samplayskeys.com>.
+One Hugo site for the main pages, the blog, and the CFP tracker. Deployed to GitHub Pages at <https://samplayskeys.com>.
 
 ## Local build
 
@@ -17,7 +17,7 @@ PatternFly CSS is committed under `static/css/` (copied from `@patternfly/patter
 
 | Folder | Purpose |
 | --- | --- |
-| `content/` | The writing: `content/_index.md` (homepage), `content/current-work/_index.md` and `content/current-work/<slug>/index.md` (projects), `content/blog/p/<slug>/index.md` (posts), `content/blog/wip/` (drafts), `content/ctf/_index.md`. |
+| `content/` | The writing: `content/_index.md` (homepage), `content/current-work/_index.md` and `content/current-work/<slug>/index.md` (projects), `content/blog/p/<slug>/index.md` (posts), `content/blog/wip/` (drafts), `content/cfp/_index.md`. |
 | `data/` | Structured lists read by templates: `data/projects.yml` (Current Work sidebar), `data/speaking.yml` (Speaker bio, talks, topics, contact). |
 | `layouts/` | HTML templates — presentation, not copy. |
 | `static/` | CSS, JS, and icons. |
@@ -30,13 +30,13 @@ Two gotchas:
 Other structural notes:
 
 - `content/blog/p/<slug>/index.md` — migrated Hugo posts; keep the slug to preserve `/blog/p/<slug>/`.
-- `content/ctf/` — build-time list of `ctf`-labelled GitHub issues.
-- `layouts/ctf/list.html` — fetches issues from the GitHub API, parses `Start:`/`End:` lines, sorts by end date.
+- `content/cfp/` — build-time list of `cfp`-labelled GitHub issues.
+- `layouts/cfp/list.html` — fetches issues from the GitHub API, parses `Deadline`, `Event date`, `Submission link` and `Status`, sorts by deadline.
 - `static/CNAME` — GitHub Pages custom domain.
 
-## Adding a CTF
+## Adding a CFP
 
-Open a new issue with the **CTF event** template. Give it a `Start` and `End` date in `YYYY-MM-DD` format on their own lines, and keep the `ctf` label. The `/ctf` page refreshes on the next build.
+Open a new issue with the **CFP opportunity** template. Give it a submission `Deadline` in `YYYY-MM-DD` format on its own line, pick a status, and keep the `cfp` label. Use `todo` for anything that still needs a submission. The `/cfp` page refreshes on the next build.
 
 ## Content workflow
 

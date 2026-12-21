@@ -5,7 +5,7 @@
   <p>Consultant, speaker, engineer, and a firm believer that good tools should make the boring parts easy. Everything here is built in the open, always.</p>
 </div>
 <div class="card-grid">
-  {{ range (slice "current-work" "speaking" "blog" "ctf") }}
+  {{ range (slice "current-work" "speaking" "blog" "cfp") }}
     {{ with $.Site.GetPage (printf "/%s" .) }}
       <article class="pf-v6-c-card">
         <div class="pf-v6-c-card__title"><h2><a href="{{ .RelPermalink | relURL }}">{{ .Title }}</a></h2></div>
