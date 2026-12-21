@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 
@@ -32,6 +33,8 @@ jobs:
           hugo-version: "0.154.2"
           extended: true
       - name: Build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: hugo --minify --gc
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

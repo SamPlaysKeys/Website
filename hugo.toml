@@ -19,3 +19,7 @@ relativeURLs = true
 
 [markup.goldmark.renderer]
   unsafe = true
+
+[security]
+  [security.funcs]
+    getenv = ["^HUGO_", "^CI$", "^GH_TOKEN$"]
