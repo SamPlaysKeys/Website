@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <link rel="stylesheet" href="/css/patternfly.css">
+  <link rel="stylesheet" href="/css/patternfly-addons.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      var choice = localStorage.getItem("theme");
+      var dark = choice === "dark" || (!choice && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) document.documentElement.classList.add("pf-v6-theme-dark");
+    })();
+  </script>
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <main id="main" class="pf-v6-c-page__main" tabindex="-1">
+    <section class="pf-v6-c-page__main-section pf-m-light">
+      <div class="pf-v6-l-container">
+        {{ block "main" . }}{{ end }}
+      </div>
+    </section>
+  </main>
+  {{ partial "footer.html" . }}
+  <script src="/js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="pf-v6-c-content">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
+</div>
+{{ $pages := .Pages }}
+{{ if eq .Section "blog" }}{{ $pages = sort .Pages "Date" "desc" }}{{ end }}
+{{ if gt (len $pages) 0 }}
+  <div class="pf-v6-l-stack">
+    {{ range $pages }}
+      <article class="pf-v6-c-card pf-m-compact entry-card">
+        <div class="pf-v6-c-card__title"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2></div>
+        {{ with .Date }}<p class="entry-date">{{ .Format "January 2, 2006" }}</p>{{ end }}
+        <div class="pf-v6-c-card__body">{{ .Summary | plainify | truncate 220 }}</div>
+      </article>
+    {{ end }}
+  </div>
+{{ end }}
+{{ with .OutputFormats.Get "RSS" }}<p class="feed-link"><a href="{{ .RelPermalink }}">Subscribe to this section's RSS feed</a></p>{{ end }}
+{{ end }}
