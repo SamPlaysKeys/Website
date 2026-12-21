@@ -9,7 +9,7 @@
 {{ $url := "https://api.github.com/repos/SamPlaysKeys/Website/issues?state=all&per_page=100&labels=cfp" }}
 {{ $opts := dict
   "headers" (dict "Accept" "application/vnd.github+json" "User-Agent" "samplayskeys-website")
-  "key" (printf "cfp-issues-%s" (now.Format "2006-01-02"))
+  "key" (printf "cfp-issues-v2-%s" (now.Format "2006-01-02"))
   "timeout" "10s"
 }}
 {{ with try (resources.GetRemote $url $opts) }}

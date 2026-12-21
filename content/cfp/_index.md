@@ -1,7 +1,6 @@
 ---
 title: "CFP tracker"
 description: "Open Calls For Papers and Calls For Presentations, tracked in one place."
-aliases: ["/ctf/"]
 draft: false
 ---
 
