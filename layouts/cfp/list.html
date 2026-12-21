@@ -12,7 +12,7 @@
 {{ if $token }}{{ $headers = dict "Accept" "application/vnd.github+json" "User-Agent" "samplayskeys-website" "Authorization" (printf "Bearer %s" $token) }}{{ end }}
 {{ $opts := dict
   "headers" $headers
-  "key" (printf "cfp-issues-v3-%s" (now.Format "2006-01-02"))
+  "key" (printf "cfp-issues-%s" (now.Format "2006-01-02-15"))
   "timeout" "10s"
 }}
 {{ with try (resources.GetRemote $url $opts) }}
