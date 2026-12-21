@@ -70,6 +70,10 @@ body { background: var(--page-bg); color: var(--text); overflow-x: hidden; }
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .shell-brand { display: inline-flex; align-items: center; gap: 0.65rem; color: #fff; text-decoration: none; font-weight: 700; }
+.social-links { display: inline-flex; align-items: center; gap: 0.85rem; }
+.social-link { display: inline-flex; align-items: center; color: #cbd5e1; }
+.social-link svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+.social-link:hover { color: #fff; }
 .shell-brand-mark {
   display: inline-grid; place-items: center;
   width: 2rem; height: 2rem; border-radius: 0.45rem;
@@ -88,6 +92,7 @@ body { background: var(--page-bg); color: var(--text); overflow-x: hidden; }
 .header-link { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
 .header-link:hover { color: #fff; }
 .shell-header .pf-v6-c-button { color: #e2e8f0; }
+.shell-brand-mark { font-size: 0.7rem; letter-spacing: -0.02em; }
 
 /* Left navigation panel. */
 .shell-nav {
@@ -203,6 +208,8 @@ body { background: var(--page-bg); color: var(--text); overflow-x: hidden; }
   .site-shell { grid-template-columns: 1fr; }
   .shell-header { gap: 0.5rem; padding: 0 0.75rem; }
   .env-pill, .header-link { display: none; }
+  .social-links { gap: 0.55rem; }
+  .social-link svg { width: 0.95rem; height: 0.95rem; }
   .shell-nav {
     position: fixed; top: 3.5rem; left: -15rem; z-index: 35;
     width: 15rem; height: calc(100vh - 3.5rem);
