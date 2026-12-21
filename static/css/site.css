@@ -204,6 +204,29 @@ body { background: var(--page-bg); color: var(--text); overflow-x: hidden; }
 .back-link, .feed-link { margin-top: 2rem; }
 .footer-note { color: var(--muted); margin-top: 2rem; font-size: 0.85rem; }
 
+/* Speaking / speaker profile */
+.speaker-banner { background: linear-gradient(120deg, #4c1d95, #0e7490); }
+html.pf-v6-theme-dark .speaker-banner { background: linear-gradient(120deg, #5b21b6, #115e59); }
+.speaker-intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.speaker-side { display: grid; gap: 1rem; align-content: start; }
+.speaker-bio .pf-v6-c-card__body p { color: var(--muted); }
+.speaker-section { margin-top: 2rem; }
+.section-heading { font-size: 1.35rem; margin: 0 0 1rem; }
+.talk-card .pf-v6-c-card__title h3 { font-size: 1.05rem; margin: 0.6rem 0; }
+.talk-card .pf-v6-c-card__body { font-size: 0.9rem; }
+.talk-with { color: var(--muted); font-size: 0.82rem; margin: 0 0 0.5rem; }
+.talk-area {
+  display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.area-security { background: #fee2e2; color: #991b1b; }
+.area-development { background: #dbeafe; color: #1e40af; }
+.area-infrastructure { background: #d1fae5; color: #065f46; }
+.area-ai { background: #ede9fe; color: #5b21b6; }
+html.pf-v6-theme-dark .talk-area { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.invite-card { border-top-color: var(--teal); }
+.invite-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
 @media (max-width: 900px) {
   .site-shell { grid-template-columns: 1fr; }
   .shell-header { gap: 0.5rem; padding: 0 0.75rem; }
@@ -227,6 +250,7 @@ body { background: var(--page-bg); color: var(--text); overflow-x: hidden; }
   .page-banner { padding: 1.5rem; }
   .page-banner h1 { font-size: 1.6rem; }
   .card-grid { grid-template-columns: 1fr; }
+  .speaker-intro { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
   .shell-brand-name { font-size: 0.9rem; }

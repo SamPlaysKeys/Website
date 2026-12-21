@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{ $s := .Site.Data.speaking }}
+<div class="page-banner speaker-banner">
+  <span class="banner-kicker">Speaker & Presenter</span>
+  <h1>{{ .Title }}</h1>
+  <p>I speak at conferences and meetups about security, infrastructure, developer enablement, and the human side of technology — with a soft spot for making hard ideas feel approachable.</p>
+</div>
+
+<div class="speaker-intro" id="speaker-profile">
+  <div class="pf-v6-c-card speaker-bio">
+    <div class="pf-v6-c-card__title"><h2>About me as a speaker</h2></div>
+    <div class="pf-v6-c-card__body">{{ $s.bio | markdownify }}</div>
+  </div>
+  <div class="speaker-side">
+    <div class="pf-v6-c-card speaker-fact">
+      <div class="pf-v6-c-card__title"><h2>Speaker profile</h2></div>
+      <div class="pf-v6-c-card__body">
+        <p>Full bio, session details, and event history live on Sessionize.</p>
+      </div>
+      <div class="pf-v6-c-card__footer">
+        <a class="pf-v6-c-button pf-m-primary" href="{{ $s.sessionize }}">View Sessionize profile ↗</a>
+      </div>
+    </div>
+    <div class="pf-v6-c-card speaker-fact">
+      <div class="pf-v6-c-card__title"><h2>Based in</h2></div>
+      <div class="pf-v6-c-card__body">Raleigh, North Carolina<br>Consultant, Red Hat</div>
+    </div>
+  </div>
+</div>
+
+<section id="talks" class="speaker-section">
+  <h2 class="section-heading">Selected presentations</h2>
+  <div class="card-grid talk-grid">
+    {{ range $s.talks }}
+      {{ $talk := . }}
+      <article class="pf-v6-c-card talk-card">
+        <span class="talk-area area-{{ .area | lower }}">{{ .area }}</span>
+        <div class="pf-v6-c-card__title"><h3>{{ .title }}</h3></div>
+        {{ with $talk.with }}<p class="talk-with">Co-presented with {{ . }}</p>{{ end }}
+        <div class="pf-v6-c-card__body">{{ .summary }}</div>
+        {{ with .link }}<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ . }}">Session details ↗</a></div>{{ end }}
+        {{ with .extra_link }}<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ . }}">{{ $talk.extra_label | default "Resource" }} ↗</a></div>{{ end }}
+      </article>
+    {{ end }}
+  </div>
+</section>
+
+<section id="topics" class="speaker-section">
+  <h2 class="section-heading">Topics I speak about</h2>
+  <div class="chip-row chip-row-large">
+    {{ range $s.topics }}<span class="cat-chip">{{ . }}</span>{{ end }}
+  </div>
+</section>
+
+<section id="invite" class="speaker-section">
+  <div class="pf-v6-c-card invite-card">
+    <div class="pf-v6-c-card__title"><h2>Invite me to speak</h2></div>
+    <div class="pf-v6-c-card__body">
+      <p>Looking for a speaker for your conference, meetup, or internal event? Reach out and let's talk about the audience, the format, and the topic that fits.</p>
+      <p class="invite-actions">
+        <a class="pf-v6-c-button pf-m-primary" href="mailto:{{ $s.email }}">Email {{ $s.email }}</a>
+        <a class="pf-v6-c-button pf-m-secondary" href="{{ $s.linkedin }}">Connect on LinkedIn ↗</a>
+        <a class="pf-v6-c-button pf-m-secondary" href="{{ $s.sessionize }}">Sessionize profile ↗</a>
+      </p>
+    </div>
+  </div>
+</section>
+{{ end }}

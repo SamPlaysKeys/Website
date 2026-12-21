@@ -1,0 +1,45 @@
+# Speaking profile content. Bio and topics are sourced from
+# https://sessionize.com/samplayskeys; talk details are maintained here.
+sessionize: https://sessionize.com/samplayskeys
+email: info@samplayskeys.com
+linkedin: https://linkedin.com/in/samplayskeys
+
+bio: |
+  Sam Fleming is a Consultant at Red Hat who independently consults on multifactor
+  authentication and user training methodologies. He works across every level of the
+  technical stack and with stakeholders of every technical level. Before his technical
+  career, he crafted sales strategies for clients including Google, T-Mobile, and Grubhub.
+  Away from the keyboard, he competes and teaches West Coast Swing across the country.
+
+topics:
+  - Multifactor Authentication
+  - Personal Cyber Security
+  - Cybersecurity
+  - IT Business Management
+  - Developer Enablement
+  - Homelab & Infrastructure
+  - AI-assisted Development
+  - Red Hat OpenShift
+  - Microsoft Azure & 365
+  - Nerdio
+
+talks:
+  - title: "Reframing MFA In Contemporary Cybersecurity"
+    area: Security
+    summary: "MFA adoption stalls when it is framed as a chore. This session flips the script with practical ways to talk about multi-factor authentication that earn buy-in from non-technical users and make rollouts stick."
+    link: https://sessionize.com/s/samplayskeys/from-burden-to-solution-reframing-multifactor-auth/158357
+    extra_label: "Talk outline (PDF)"
+    extra_link: https://samplayskeys.com/shared/2025/Reframing_MFA.pdf
+  - title: "How To Think Like A Developer"
+    area: Development
+    with: "Caleb Xu, Senior Software Engineer at Red Hat"
+    summary: "A field guide to the developer mindset: breaking ambiguous problems into tractable pieces, choosing where to start, and building the habits that make learning stick."
+  - title: "Naming Methodologies"
+    area: Infrastructure
+    summary: "Why the names we give hosts, services, and containers matter. A practical naming methodology for homelabs and real infrastructure, inspired by the shift from IP addresses to purpose-driven service names."
+  - title: "Planning The Perfect Homelab"
+    area: Infrastructure
+    summary: "From greenfield design to day-two operations: environments, networking, GitOps, and observability, plus the traps to avoid along the way."
+  - title: "Horse-girl Harness: Proofs For AI Development, Inspired By Comedy"
+    area: AI
+    summary: "A comedy-inspired session on proofs for AI development and the guardrails that keep generative systems on course."

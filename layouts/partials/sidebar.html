@@ -41,7 +41,10 @@
   {{ else if $isSpeaking }}
     <p class="nav-eyebrow">Speaking</p>
     <ul class="nav-list nav-sub">
-      <li><a class="nav-link {{ if eq $rel "/speaking/" }}is-active{{ end }}" href="{{ "/speaking/" | relURL }}">Overview</a></li>
+      <li><a class="nav-link {{ if eq $rel "/speaking/" }}is-active{{ end }}" href="{{ "/speaking/" | relURL }}#speaker-profile">Speaker profile</a></li>
+      <li><a class="nav-link" href="{{ "/speaking/" | relURL }}#talks">Presentations</a></li>
+      <li><a class="nav-link" href="{{ "/speaking/" | relURL }}#topics">Topics</a></li>
+      <li><a class="nav-link" href="{{ "/speaking/" | relURL }}#invite">Invite me</a></li>
     </ul>
   {{ end }}
 
