@@ -21,13 +21,16 @@ html.pf-v6-theme-dark {
 }
 
 body { margin: 0; }
-.pf-v6-c-masthead { border-bottom: 1px solid var(--pf-t--global--border--color--default); }
-.pf-v6-c-masthead__main { display: flex; align-items: center; gap: 1.5rem; padding: 1rem 2rem; flex-wrap: wrap; }
-.site-brand { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--site-accent); }
+.pf-v6-c-masthead { display: block; padding: 0; border-bottom: 1px solid var(--pf-t--global--border--color--default); }
+.pf-v6-c-masthead__main { display: flex; align-items: center; gap: 1.25rem; padding: .5rem clamp(1rem, 4vw, 3.5rem); flex-wrap: nowrap; }
+.pf-v6-c-nav { display: block; padding: 0; }
+.site-brand { display: inline-flex; align-items: center; padding: 0; font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--site-accent); }
 .pf-v6-c-nav__list { display: flex; gap: .75rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .pf-v6-c-nav__link { text-decoration: none; color: var(--pf-t--global--text--color--regular); padding: .35rem .6rem; border-radius: 4px; }
 .pf-v6-c-nav__link:hover, .pf-v6-c-nav__link:focus { color: var(--site-accent); background: var(--pf-t--global--background--color--secondary--default); }
-.theme-toggle { margin-left: auto; font-size: 1.25rem; cursor: pointer; }
+.theme-toggle { margin-left: auto; font-size: 1.1rem; cursor: pointer; flex: 0 0 auto; padding: .35rem; height: auto; }
+.pf-v6-l-container { padding-inline: clamp(1rem, 4vw, 3.5rem); }
+.pf-v6-c-content { max-width: 60rem; }
 .hero { max-width: 52rem; padding: 2.5rem 0 1rem; }
 .card-grid { padding: 1rem 0 2rem; }
 .entry-card, .card-grid .pf-v6-c-card { margin-bottom: 1rem; }
@@ -40,3 +43,10 @@ body { margin: 0; }
 .pf-v6-l-stack > * + * { margin-top: 1rem; }
 .site-footer { border-top: 1px solid var(--pf-t--global--border--color--default); padding: 1.5rem 0; color: var(--pf-t--global--text--color--subtle); }
 .site-footer a { color: var(--site-accent); }
+
+@media (max-width: 720px) {
+  .pf-v6-c-masthead__main { flex-wrap: wrap; gap: .5rem 1rem; padding: .75rem 1rem; }
+  .pf-v6-c-nav { order: 3; width: 100%; }
+  .theme-toggle { margin-left: auto; }
+  .pf-v6-c-nav__list { gap: .25rem; }
+}
