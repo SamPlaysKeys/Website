@@ -81,13 +81,6 @@ body { background: var(--page-bg); color: var(--text); overflow-x: hidden; }
   color: #1b1208; font-size: 0.85rem; letter-spacing: -0.04em;
 }
 .shell-brand-name { font-size: 1rem; white-space: nowrap; }
-.env-pill {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.15rem 0.6rem; border-radius: 999px;
-  background: rgba(34, 211, 238, 0.14); color: var(--teal);
-  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
-}
-.env-dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18); }
 .shell-header-spacer { flex: 1; }
 .header-link { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
 .header-link:hover { color: #fff; }
@@ -135,12 +128,6 @@ body { background: var(--page-bg); color: var(--text); overflow-x: hidden; }
 .nav-sub .nav-link { padding-left: 1.65rem; font-size: 0.85rem; }
 .nav-sub .nav-link.is-active { border-left-color: var(--teal); }
 .nav-count { margin-left: auto; color: var(--nav-muted); font-size: 0.75rem; }
-.nav-footer {
-  margin: 2rem 1.25rem 0; padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--nav-muted); font-size: 0.75rem;
-}
-.nav-footer-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--teal); margin-right: 0.4rem; }
 .status-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #94a3b8; flex: 0 0 auto; }
 .status-active { background: #34d399; }
 .status-planning { background: #fbbf24; }
@@ -231,7 +218,7 @@ html.pf-v6-theme-dark .talk-area { background: rgba(255, 255, 255, 0.12); color:
 @media (max-width: 900px) {
   .site-shell { grid-template-columns: 1fr; }
   .shell-header { gap: 0.5rem; padding: 0 0.75rem; }
-  .env-pill, .header-link { display: none; }
+  .header-link { display: none; }
   .social-links { gap: 0.55rem; }
   .social-link svg { width: 0.95rem; height: 0.95rem; }
   .shell-nav {
