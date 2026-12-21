@@ -49,12 +49,24 @@
       });
     }
     function syncFromScroll() {
-      var line = window.innerHeight - 120;
-      var current = targets[0];
+      var vh = window.innerHeight;
+      var y = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
+      var docH = Math.max(document.documentElement.scrollHeight || 0, document.body.scrollHeight || 0);
+      if (y + vh >= docH - 4) {
+        setActive(targets[targets.length - 1]);
+        return;
+      }
+      var best = null;
+      var bestArea = -1;
       targets.forEach(function (t) {
-        if (t.section.getBoundingClientRect().top <= line) current = t;
+        var rect = t.section.getBoundingClientRect();
+        var visible = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+        if (visible > bestArea || (visible === bestArea && best && rect.top < best.top)) {
+          bestArea = visible;
+          best = { target: t, top: rect.top };
+        }
       });
-      setActive(current);
+      if (best) setActive(best.target);
     }
     document.addEventListener('scroll', syncFromScroll, { passive: true, capture: true });
     targets.forEach(function (t) {
