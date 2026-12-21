@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="pf-v6-c-content hero">
+  <h1>Hi, I’m Sam.</h1>
+  <p class="pf-v6-c-content--lede">Consultant, speaker, engineer — and a firm believer that good systems should make the boring parts easy.</p>
+  <p>This is the home for my writing, talks, current work, and CTF calendar. The About page is still being filled in, but everything here is built in the open.</p>
+</div>
+<div class="pf-v6-l-grid pf-m-gutter card-grid">
+  {{ range (slice "current-work" "speaking" "blog" "ctf") }}
+    {{ with $.Site.GetPage (printf "/%s" .) }}
+      <div class="pf-v6-l-grid__item pf-m-4-col-on-md">
+        <article class="pf-v6-c-card pf-m-compact">
+          <div class="pf-v6-c-card__title"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2></div>
+          <div class="pf-v6-c-card__body"><p>{{ .Summary | plainify | truncate 140 }}</p></div>
+          <div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ .RelPermalink }}">Open <span aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

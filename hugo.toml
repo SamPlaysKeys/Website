@@ -1,0 +1,16 @@
+baseURL = "https://samplayskeys.com/"
+languageCode = "en-us"
+title = "Sam Fleming"
+enableGitInfo = true
+enableRobotsTXT = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[params]
+  description = "Sam Fleming — consultant, speaker, and builder."
+  accent = "#e8621a"
+
+[markup.goldmark.renderer]
+  unsafe = true

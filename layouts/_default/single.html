@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article class="pf-v6-c-content article">
+  <h1>{{ .Title }}</h1>
+  {{ with .Date }}<p class="entry-date">{{ .Format "January 2, 2006" }}</p>{{ end }}
+  {{ .Content }}
+  <p class="back-link"><a href="{{ .Parent.RelPermalink }}">← Back to {{ .Parent.Title }}</a></p>
+</article>
+{{ end }}
