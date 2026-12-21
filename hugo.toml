@@ -1,6 +1,6 @@
 baseURL = "https://samplayskeys.com/"
 languageCode = "en-us"
-title = "Sam Fleming"
+title = "SamPlaysKeys"
 enableGitInfo = true
 enableRobotsTXT = true
 relativeURLs = true
@@ -14,7 +14,7 @@ relativeURLs = true
   section = ["HTML", "RSS"]
 
 [params]
-  description = "Sam Fleming — consultant, speaker, and builder."
+  description = "SamPlaysKeys — consultant, speaker, and builder."
   accent = "#e8621a"
 
 [markup.goldmark.renderer]
