@@ -13,14 +13,26 @@ hugo --gc --minify # production build into public/
 
 PatternFly CSS is committed under `static/css/` (copied from `@patternfly/patternfly`); the npm install is only needed when upgrading PatternFly, not to build the site.
 
-## Structure
+## Where to edit what
 
-- `content/_index.md` — About page (under construction)
-- `content/current-work/`, `content/speaking/` — placeholder pages, to be filled in
-- `content/blog/p/<slug>/index.md` — migrated Hugo posts; keep the slug to preserve `/blog/p/<slug>/`
-- `content/ctf/` — build-time list of `ctf`-labelled GitHub issues
-- `layouts/ctf/list.html` — fetches issues from the GitHub API, parses `Start:`/`End:` lines, sorts by end date
-- `static/CNAME` — GitHub Pages custom domain
+| Folder | Purpose |
+| --- | --- |
+| `content/` | The writing: `content/_index.md` (homepage), `content/current-work/_index.md` and `content/current-work/<slug>/index.md` (projects), `content/blog/p/<slug>/index.md` (posts), `content/blog/wip/` (drafts), `content/ctf/_index.md`. |
+| `data/` | Structured lists read by templates: `data/projects.yml` (Current Work sidebar), `data/speaking.yml` (Speaker bio, talks, topics, contact). |
+| `layouts/` | HTML templates — presentation, not copy. |
+| `static/` | CSS, JS, and icons. |
+
+Two gotchas:
+
+- Speaking copy lives in `data/speaking.yml`; `content/speaking/_index.md` only sets the page title.
+- The homepage banner is hardcoded in `layouts/index.html`; its four cards use the summaries from each section's `_index.md`.
+
+Other structural notes:
+
+- `content/blog/p/<slug>/index.md` — migrated Hugo posts; keep the slug to preserve `/blog/p/<slug>/`.
+- `content/ctf/` — build-time list of `ctf`-labelled GitHub issues.
+- `layouts/ctf/list.html` — fetches issues from the GitHub API, parses `Start:`/`End:` lines, sorts by end date.
+- `static/CNAME` — GitHub Pages custom domain.
 
 ## Adding a CTF
 
