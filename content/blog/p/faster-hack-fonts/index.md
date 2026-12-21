@@ -2,7 +2,7 @@
 title: "Faster Hack Fonts"
 date: 2025-10-01
 draft: false
-categories:
+"blog/categories":
     - Development
     - Tools
 ---

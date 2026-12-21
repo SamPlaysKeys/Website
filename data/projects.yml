@@ -1,0 +1,17 @@
+# Starter entries for the Current Work sidebar. Replace these with real projects.
+- name: "Project One"
+  slug: project-one
+  status: active
+  summary: "Starter project — replace with a one-line description."
+- name: "Project Two"
+  slug: project-two
+  status: planning
+  summary: "Starter project — replace with a one-line description."
+- name: "Project Three"
+  slug: project-three
+  status: active
+  summary: "Starter project — replace with a one-line description."
+- name: "Project Four"
+  slug: project-four
+  status: researching
+  summary: "Starter project — replace with a one-line description."

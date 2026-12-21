@@ -2,7 +2,7 @@
 title: "Unfiltered thoughts from an ADHD Engineer"
 date: 2025-03-09
 draft: false
-categories:
+"blog/categories":
     - ADHD
     - Technology
 image: cover.jpg

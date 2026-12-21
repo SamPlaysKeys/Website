@@ -2,7 +2,7 @@
 title: "Google kills off Tenor Gif integrations"
 date: 2026-06-30
 draft: false
-categories:
+"blog/categories":
     - Technology
     - News
     - Business

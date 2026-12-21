@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="page-banner">
+  <span class="banner-kicker">Blog category</span>
+  <h1>{{ .Title }}</h1>
+  <p>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }} in this topic.</p>
+</div>
+<div class="card-grid entry-grid">
+  {{ range .Pages }}
+    <article class="pf-v6-c-card entry-card">
+      <div class="pf-v6-c-card__title"><h2><a href="{{ .RelPermalink | relURL }}">{{ .Title }}</a></h2></div>
+      <p class="entry-date">{{ .Date.Format "January 2, 2006" }}</p>
+      <div class="pf-v6-c-card__body">{{ .Summary | plainify | truncate 220 }}</div>
+    </article>
+  {{ end }}
+</div>
+{{ end }}

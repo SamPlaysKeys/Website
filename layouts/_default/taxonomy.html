@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="page-banner">
+  <span class="banner-kicker">Blog</span>
+  <h1>{{ .Title }}</h1>
+  <p>Browse the writing by topic.</p>
+</div>
+<div class="chip-row chip-row-large">
+  {{ range .Data.Terms.Alphabetical }}
+    <a class="cat-chip" href="{{ .Page.RelPermalink | relURL }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+  {{ end }}
+</div>
+{{ end }}

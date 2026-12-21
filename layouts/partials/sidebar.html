@@ -1,0 +1,51 @@
+{{ $rel := .RelPermalink }}
+{{ $isHome := .IsHome }}
+{{ $isBlog := or (eq .Section "blog") (hasPrefix $rel "/blog/") }}
+{{ $isWork := hasPrefix $rel "/current-work" }}
+{{ $isSpeaking := hasPrefix $rel "/speaking" }}
+{{ $isCtf := hasPrefix $rel "/ctf" }}
+{{ $term := default "" .Data.Term }}
+<nav class="shell-nav" aria-label="Primary">
+  <p class="nav-eyebrow">Workspace</p>
+  <ul class="nav-list">
+    <li><a class="nav-link {{ if $isHome }}is-active{{ end }}" {{ if $isHome }}aria-current="page"{{ end }} href="{{ "/" | relURL }}"><span class="nav-icon">◈</span>Overview</a></li>
+    <li><a class="nav-link {{ if $isWork }}is-active{{ end }}" {{ if $isWork }}aria-current="page"{{ end }} href="{{ "/current-work/" | relURL }}"><span class="nav-icon">▤</span>Current Work</a></li>
+    <li><a class="nav-link {{ if $isSpeaking }}is-active{{ end }}" {{ if $isSpeaking }}aria-current="page"{{ end }} href="{{ "/speaking/" | relURL }}"><span class="nav-icon">◎</span>Speaking</a></li>
+    <li><a class="nav-link {{ if $isBlog }}is-active{{ end }}" {{ if $isBlog }}aria-current="page"{{ end }} href="{{ "/blog/" | relURL }}"><span class="nav-icon">✎</span>Blog</a></li>
+    <li><a class="nav-link {{ if $isCtf }}is-active{{ end }}" {{ if $isCtf }}aria-current="page"{{ end }} href="{{ "/ctf/" | relURL }}"><span class="nav-icon">⚑</span>CTF calendar</a></li>
+  </ul>
+
+  {{ if $isBlog }}
+    <p class="nav-eyebrow">Blog</p>
+    <ul class="nav-list nav-sub">
+      <li><a class="nav-link {{ if eq $rel "/blog/" }}is-active{{ end }}" href="{{ "/blog/" | relURL }}">All posts</a></li>
+      {{ range $name, $pages := (index .Site.Taxonomies "blog/categories") }}
+        <li><a class="nav-link {{ if eq (lower $term) (lower $name) }}is-active{{ end }}" href="{{ printf "/blog/categories/%s" ($name | urlize) | relURL }}">{{ $name }} <span class="nav-count">{{ len $pages }}</span></a></li>
+      {{ end }}
+      <li><a class="nav-link" href="{{ "/blog/index.xml" | relURL }}">RSS feed ↗</a></li>
+    </ul>
+  {{ else if $isWork }}
+    <p class="nav-eyebrow">Projects</p>
+    <ul class="nav-list nav-sub">
+      <li><a class="nav-link {{ if eq $rel "/current-work/" }}is-active{{ end }}" href="{{ "/current-work/" | relURL }}">All projects</a></li>
+      {{ range .Site.Data.projects }}
+        <li><a class="nav-link {{ if eq $rel (printf "/current-work/%s/" .slug) }}is-active{{ end }}" href="{{ printf "/current-work/%s/" .slug | relURL }}"><span class="status-dot status-{{ .status }}"></span>{{ .name }}</a></li>
+      {{ end }}
+    </ul>
+  {{ else if $isCtf }}
+    <p class="nav-eyebrow">Calendar</p>
+    <ul class="nav-list nav-sub">
+      <li><a class="nav-link {{ if eq $rel "/ctf/" }}is-active{{ end }}" href="{{ "/ctf/" | relURL }}">All events</a></li>
+      <li><a class="nav-link" href="https://github.com/SamPlaysKeys/Website/issues/new?template=ctf.yml">Add an event ↗</a></li>
+    </ul>
+  {{ else if $isSpeaking }}
+    <p class="nav-eyebrow">Speaking</p>
+    <ul class="nav-list nav-sub">
+      <li><a class="nav-link {{ if eq $rel "/speaking/" }}is-active{{ end }}" href="{{ "/speaking/" | relURL }}">Overview</a></li>
+    </ul>
+  {{ end }}
+
+  <div class="nav-footer">
+    <span class="nav-footer-dot"></span> Built in the open
+  </div>
+</nav>

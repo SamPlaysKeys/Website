@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="page-banner blog-banner">
+  <span class="banner-kicker">Writing</span>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<p>{{ . | plainify | truncate 220 }}</p>{{ end }}
+</div>
+{{ partial "category-chips.html" . }}
+<div class="card-grid entry-grid">
+  {{ range sort .Pages "Date" "desc" }}
+    <article class="pf-v6-c-card entry-card">
+      <div class="pf-v6-c-card__title"><h2><a href="{{ .RelPermalink | relURL }}">{{ .Title }}</a></h2></div>
+      <p class="entry-date">{{ .Date.Format "January 2, 2006" }}</p>
+      <div class="pf-v6-c-card__body">{{ .Summary | plainify | truncate 220 }}</div>
+      <div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ .RelPermalink | relURL }}">Read post →</a></div>
+    </article>
+  {{ end }}
+</div>
+<p class="feed-link"><a href="{{ "/blog/index.xml" | relURL }}">RSS feed ↗</a></p>
+{{ end }}

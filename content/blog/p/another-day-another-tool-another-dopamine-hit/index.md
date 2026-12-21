@@ -2,7 +2,7 @@
 title: "Another Day, Another Tool, Another Dopamine Hit"
 date: 2025-06-13
 draft: false
-categories:
+"blog/categories":
     - ADHD
     - Productivity
 image: cover.jpg

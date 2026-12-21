@@ -2,7 +2,7 @@
 title: "A Review of The HuggingFace breach"
 date: 2026-08-03
 draft: false
-categories:
+"blog/categories":
     - Tailscale
     - News
 ---

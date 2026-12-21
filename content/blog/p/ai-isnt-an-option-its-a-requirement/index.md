@@ -2,7 +2,7 @@
 title: "AI isn't an option; it's a requirement"
 date: 2025-12-06
 draft: false
-categories:
+"blog/categories":
     - AI
     - Technology
 ---

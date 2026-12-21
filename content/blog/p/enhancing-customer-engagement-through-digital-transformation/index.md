@@ -2,7 +2,7 @@
 title: "Enhancing Customer Engagement through Digital Transformation"
 date: 2025-11-04
 draft: false
-categories:
+"blog/categories":
     - Technology
     - Business
 ---

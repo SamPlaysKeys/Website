@@ -2,7 +2,7 @@
 title: "Securing Your Environment with OpenBao and Tailscale"
 date: 2026-07-22
 draft: false
-categories:
+"blog/categories":
     - Tailscale
     - News
     - Security

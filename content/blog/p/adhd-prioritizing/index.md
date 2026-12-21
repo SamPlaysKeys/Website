@@ -2,7 +2,7 @@
 title: "ADHD Prioritizing"
 date: 2025-08-20
 draft: false
-categories:
+"blog/categories":
     - ADHD
     - Productivity
 image: cover.jpg

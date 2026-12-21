@@ -5,6 +5,10 @@ enableGitInfo = true
 enableRobotsTXT = true
 relativeURLs = true
 
+[taxonomies]
+  blog_category = "blog/categories"
+  blog_tag = "blog/tags"
+
 [outputs]
   home = ["HTML", "RSS"]
   section = ["HTML", "RSS"]

@@ -2,7 +2,7 @@
 title: "The wish to be Wild-Built"
 date: 2025-02-11
 draft: false
-categories:
+"blog/categories":
     - Opinions
 ---
 

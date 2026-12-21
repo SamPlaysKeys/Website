@@ -17,15 +17,16 @@
   </script>
 </head>
 <body>
-  {{ partial "header.html" . }}
-  <main id="main" class="pf-v6-c-page__main" tabindex="-1">
-    <section class="pf-v6-c-page__main-section pf-m-light">
-      <div class="pf-v6-l-container">
+  <div class="site-shell">
+    {{ partial "header.html" . }}
+    {{ partial "sidebar.html" . }}
+    <button class="sidebar-scrim" type="button" aria-label="Close navigation"></button>
+    <main class="shell-main" id="main" tabindex="-1">
+      <div class="main-inner">
         {{ block "main" . }}{{ end }}
       </div>
-    </section>
-  </main>
-  {{ partial "footer.html" . }}
+    </main>
+  </div>
   <script src="{{ "js/theme.js" | relURL }}"></script>
 </body>
 </html>

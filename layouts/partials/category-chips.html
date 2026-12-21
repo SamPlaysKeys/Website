@@ -1,0 +1,10 @@
+{{ with (index .Site.Taxonomies "blog/categories") }}
+  {{ if gt (len .) 0 }}
+    <div class="chip-row" aria-label="Blog categories">
+      {{ $currentTerm := default "" $.Data.Term }}
+      {{ range $name, $pages := . }}
+        <a class="cat-chip{{ if eq (lower $currentTerm) (lower $name) }} is-active{{ end }}" href="{{ printf "/blog/categories/%s" ($name | urlize) | relURL }}">{{ $name }} <span>{{ len $pages }}</span></a>
+      {{ end }}
+    </div>
+  {{ end }}
+{{ end }}
