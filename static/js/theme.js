@@ -20,4 +20,11 @@
   document.querySelectorAll('.shell-nav a').forEach(function (a) {
     a.addEventListener('click', function () { setNav(false); });
   });
+
+  // Keep the active category/project visible in the left panel.
+  var nav = document.querySelector('.shell-nav');
+  var activeSub = nav && nav.querySelector('.nav-sub .is-active');
+  if (nav && activeSub) {
+    nav.scrollTop = Math.max(0, activeSub.offsetTop - nav.clientHeight / 2);
+  }
 })();
