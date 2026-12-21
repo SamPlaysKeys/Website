@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  <link rel="stylesheet" href="/css/patternfly.css">
-  <link rel="stylesheet" href="/css/patternfly-addons.css">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="{{ "css/patternfly.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/patternfly-addons.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
   <script>
     (function () {
       var choice = localStorage.getItem("theme");
@@ -26,6 +26,6 @@
     </section>
   </main>
   {{ partial "footer.html" . }}
-  <script src="/js/theme.js"></script>
+  <script src="{{ "js/theme.js" | relURL }}"></script>
 </body>
 </html>
