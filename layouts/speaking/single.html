@@ -44,7 +44,7 @@
 
 {{ $related := partial "resolve-talk-related.html" (dict "page" . "warn" true) }}
 
-<div class="page-banner speaker-banner">
+<div class="page-banner">
   <span class="banner-kicker">Talk{{ with $areaLabel }} · {{ . }}{{ end }}</span>
   <h1>{{ .Title }}</h1>
   {{ with .Params.co_presenters }}

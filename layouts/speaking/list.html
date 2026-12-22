@@ -3,7 +3,7 @@
 {{ $areaLabels := dict "security" "Security" "development" "Development" "infrastructure" "Infrastructure" "ai" "AI" }}
 {{ $talks := (where site.RegularPages "Section" "speaking").ByWeight }}
 
-<div class="page-banner speaker-banner">
+<div class="page-banner">
   <span class="banner-kicker">Speaker &amp; Presenter</span>
   <h1>{{ .Title }}</h1>
   <p>{{ $site.speaking_banner | default (.Content | plainify) }}</p>
