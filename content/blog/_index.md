@@ -1,10 +1,10 @@
 ---
 title: "Blog"
-description: "Writing on technology, security, ADHD in engineering, developer workflows, and homelab lessons."
+description: "Writing on technology, security, AI development and anything else that catches my fancy."
 draft: false
 outputs:
   - HTML
   - RSS
 ---
 
-Thoughts, field notes, opinions, and lessons learned from an ADHD engineer and consultant.
+Thoughts, ideas, notes, opinions, and lessons learned from an ADHD consultant.
