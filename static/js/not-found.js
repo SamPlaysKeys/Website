@@ -7,5 +7,13 @@
     var showing = !line.hidden;
     line.hidden = showing;
     btn.setAttribute('aria-expanded', String(!showing));
+
+    btn.classList.remove('is-sparkling');
+    void btn.offsetWidth;
+    btn.classList.add('is-sparkling');
+  });
+
+  btn.addEventListener('animationend', function () {
+    btn.classList.remove('is-sparkling');
   });
 })();
