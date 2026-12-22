@@ -1,0 +1,305 @@
+{{ define "main" }}
+{{ $s := .Site.Data.site }}
+{{ $areaLabels := dict "security" "Security" "development" "Development" "infrastructure" "Infrastructure" "ai" "AI" }}
+{{ $area := lower (default "" .Params.area) }}
+{{ $areaLabel := index $areaLabels $area | default ($area | title) }}
+{{ $durationLabel := partial "talk-duration.html" . }}
+{{ $subj := printf "Speaking inquiry: %s" .Title }}
+{{ $body := printf "Hi Sam,\n\nI'd love to invite you to present \"%s\" at our upcoming event.\n\nEvent name:\nDate / location:\nAudience / format:\n\nBest," .Title }}
+{{ $mailto := printf "mailto:%s?subject=%s&body=%s" $s.email (replace (urlquery $subj) "+" "%20") (replace (urlquery $body) "+" "%20") }}
+
+{{/* Normalize and split talk events into Upcoming (date >= today) and Past (date < today) */}}
+{{ $today := now.Format "2006-01-02" }}
+{{ $upcomingEvents := slice }}
+{{ $pastEvents := slice }}
+{{ range (default (slice) .Params.events) }}
+  {{ if ne .placeholder true }}
+    {{ $nd := partial "normalize-event-date.html" .date }}
+    {{ $evUrl := .url | default "" }}
+    {{ $evExt := and (or (hasPrefix $evUrl "http://") (hasPrefix $evUrl "https://")) (not (hasPrefix $evUrl site.BaseURL)) }}
+    {{ $ev := dict
+      "name" (.name | default "")
+      "sort_date" $nd.sort
+      "display_date" (.display_date | default $nd.display)
+      "iso_date" $nd.iso
+      "location" (.location | default "")
+      "url" $evUrl
+      "is_external" $evExt
+      "note" (.note | default "")
+      "slides" (.slides | default "")
+      "video" (.video | default "")
+      "photos" (.photos | default "")
+    }}
+    {{ if ge $nd.sort $today }}
+      {{ $upcomingEvents = $upcomingEvents | append $ev }}
+    {{ else }}
+      {{ $pastEvents = $pastEvents | append $ev }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $upcomingEvents = sort $upcomingEvents "sort_date" "asc" }}
+{{ $pastEvents = sort $pastEvents "sort_date" "desc" }}
+{{ $upcomingCount := len $upcomingEvents }}
+{{ $pastCount := len $pastEvents }}
+
+{{ $related := partial "resolve-talk-related.html" (dict "page" . "warn" true) }}
+
+<div class="page-banner speaker-banner">
+  <span class="banner-kicker">Talk{{ with $areaLabel }} · {{ . }}{{ end }}</span>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.co_presenters }}
+    <p class="talk-banner-co">Co-presented with {{ partial "co-presenters.html" (dict "items" . "link" true) }}</p>
+  {{ end }}
+  {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  <div class="banner-actions">
+    <a class="pf-v6-c-button pf-m-primary" href="{{ $mailto | safeURL }}">Book this talk</a>
+    {{ with .Params.sessionize }}
+      <a class="pf-v6-c-button pf-m-secondary" href="{{ . }}" rel="noopener">View on Sessionize <span aria-hidden="true">↗</span></a>
+    {{ end }}
+    {{ if and .Params.slides (ne .Params.slides_available false) }}
+      <a class="pf-v6-c-button pf-m-secondary" href="{{ .Params.slides }}" rel="noopener">{{ .Params.slides_label | default "Slides / outline" }} <span aria-hidden="true">↗</span></a>
+    {{ end }}
+    {{ with .Params.video }}
+      <a class="pf-v6-c-button pf-m-secondary" href="{{ . }}" rel="noopener">Watch recording <span aria-hidden="true">↗</span></a>
+    {{ end }}
+  </div>
+</div>
+
+<div class="talk-meta-chips" aria-label="Session details">
+  {{ with $areaLabel }}
+    <span class="talk-area area-{{ $area }}">{{ . }}</span>
+  {{ end }}
+  {{ if gt $upcomingCount 0 }}
+    <span class="cat-chip talk-upcoming-chip">Upcoming at {{ (index $upcomingEvents 0).name }}{{ if gt $upcomingCount 1 }} (+{{ sub $upcomingCount 1 }}){{ end }}</span>
+  {{ end }}
+  {{ if ge $pastCount 1 }}
+    <span class="cat-chip talk-delivered-chip">Delivered {{ $pastCount }} {{ cond (eq $pastCount 1) "time" "times" }}</span>
+  {{ end }}
+  {{ with .Params.level }}
+    <span class="cat-chip"><strong>Level:</strong> {{ . }}</span>
+  {{ end }}
+  {{ with $durationLabel }}
+    <span class="cat-chip"><strong>Duration:</strong> {{ . }}</span>
+  {{ end }}
+  {{ with .Params.audience }}
+    <span class="cat-chip"><strong>Audience:</strong> {{ . }}</span>
+  {{ end }}
+</div>
+
+<div class="talk-layout">
+  <section class="talk-section" aria-labelledby="talk-abstract-heading">
+    <h2 class="section-heading" id="talk-abstract-heading">Abstract</h2>
+    <article class="pf-v6-c-content article">
+      {{ .Content }}
+    </article>
+  </section>
+
+  <section class="talk-section" aria-labelledby="talk-events-heading">
+    <h2 class="section-heading" id="talk-events-heading">Where I’ve given this talk</h2>
+    {{ if or (gt $upcomingCount 0) (gt $pastCount 0) }}
+      {{ if gt $upcomingCount 0 }}
+        <h3 class="events-group-heading">Upcoming</h3>
+        <ol class="events-timeline talk-events-timeline">
+          {{ range $upcomingEvents }}
+            {{ $ev := . }}
+            <li class="events-timeline-item pf-v6-c-card pf-m-compact talk-event-card">
+              <div class="events-timeline-meta">
+                {{ if $ev.iso_date }}
+                  <time class="events-timeline-date" datetime="{{ $ev.iso_date }}">{{ $ev.display_date }}</time>
+                {{ else if $ev.display_date }}
+                  <span class="events-timeline-date">{{ $ev.display_date }}</span>
+                {{ end }}
+                <span class="cfp-status status-submitted">Upcoming</span>
+                {{ with $ev.location }}<span class="talk-event-loc">{{ . }}</span>{{ end }}
+              </div>
+              <h4 class="events-timeline-title">
+                {{ if $ev.url }}
+                  <a href="{{ $ev.url }}"{{ if $ev.is_external }} rel="noopener"{{ end }}>{{ $ev.name }}{{ if $ev.is_external }} <span aria-hidden="true">↗</span>{{ end }}</a>
+                {{ else }}
+                  {{ $ev.name }}
+                {{ end }}
+              </h4>
+              {{ with $ev.note }}<p class="talk-event-note">{{ . }}</p>{{ end }}
+              {{ if or $ev.slides $ev.video }}
+                <div class="talk-event-links">
+                  {{ with $ev.slides }}
+                    {{ $slidesExt := and (or (hasPrefix . "http://") (hasPrefix . "https://")) (not (hasPrefix . site.BaseURL)) }}
+                    <a class="pf-v6-c-button pf-m-secondary pf-m-small" href="{{ . }}"{{ if $slidesExt }} rel="noopener"{{ end }}>Slides{{ if $slidesExt }} <span aria-hidden="true">↗</span>{{ end }}</a>
+                  {{ end }}
+                  {{ with $ev.video }}
+                    {{ $videoExt := and (or (hasPrefix . "http://") (hasPrefix . "https://")) (not (hasPrefix . site.BaseURL)) }}
+                    <a class="pf-v6-c-button pf-m-secondary pf-m-small" href="{{ . }}"{{ if $videoExt }} rel="noopener"{{ end }}>Recording{{ if $videoExt }} <span aria-hidden="true">↗</span>{{ end }}</a>
+                  {{ end }}
+                </div>
+              {{ end }}
+            </li>
+          {{ end }}
+        </ol>
+      {{ end }}
+
+      {{ if gt $pastCount 0 }}
+        <h3 class="events-group-heading">Past</h3>
+        <ol class="events-timeline talk-events-timeline">
+          {{ range $pastEvents }}
+            {{ $ev := . }}
+            <li class="events-timeline-item pf-v6-c-card pf-m-compact talk-event-card">
+              <div class="events-timeline-meta">
+                {{ if $ev.iso_date }}
+                  <time class="events-timeline-date" datetime="{{ $ev.iso_date }}">{{ $ev.display_date }}</time>
+                {{ else if $ev.display_date }}
+                  <span class="events-timeline-date">{{ $ev.display_date }}</span>
+                {{ end }}
+                {{ with $ev.location }}<span class="talk-event-loc">{{ . }}</span>{{ end }}
+              </div>
+              <h4 class="events-timeline-title">
+                {{ if $ev.url }}
+                  <a href="{{ $ev.url }}"{{ if $ev.is_external }} rel="noopener"{{ end }}>{{ $ev.name }}{{ if $ev.is_external }} <span aria-hidden="true">↗</span>{{ end }}</a>
+                {{ else }}
+                  {{ $ev.name }}
+                {{ end }}
+              </h4>
+              {{ with $ev.note }}<p class="talk-event-note">{{ . }}</p>{{ end }}
+              {{ if or $ev.slides $ev.video }}
+                <div class="talk-event-links">
+                  {{ with $ev.slides }}
+                    {{ $slidesExt := and (or (hasPrefix . "http://") (hasPrefix . "https://")) (not (hasPrefix . site.BaseURL)) }}
+                    <a class="pf-v6-c-button pf-m-secondary pf-m-small" href="{{ . }}"{{ if $slidesExt }} rel="noopener"{{ end }}>Slides{{ if $slidesExt }} <span aria-hidden="true">↗</span>{{ end }}</a>
+                  {{ end }}
+                  {{ with $ev.video }}
+                    {{ $videoExt := and (or (hasPrefix . "http://") (hasPrefix . "https://")) (not (hasPrefix . site.BaseURL)) }}
+                    <a class="pf-v6-c-button pf-m-secondary pf-m-small" href="{{ . }}"{{ if $videoExt }} rel="noopener"{{ end }}>Recording{{ if $videoExt }} <span aria-hidden="true">↗</span>{{ end }}</a>
+                  {{ end }}
+                </div>
+              {{ end }}
+              {{ with $ev.photos }}
+                {{ $matchedPhotos := slice }}
+                {{ range $.Resources.Match (printf "%v" .) }}
+                  {{ if eq .MediaType.MainType "image" }}
+                    {{ $matchedPhotos = $matchedPhotos | append . }}
+                  {{ end }}
+                {{ end }}
+                {{ if gt (len $matchedPhotos) 0 }}
+                  <div class="talk-event-photos">
+                    {{ range $matchedPhotos }}
+                      {{ $thumb := .Resize "400x webp q82" }}
+                      {{ $full := .Resize "1600x webp q88" }}
+                      <a class="talk-event-photo-link" href="{{ $full.RelPermalink }}">
+                        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $.Title }} at {{ $ev.name }}" loading="lazy" decoding="async">
+                      </a>
+                    {{ end }}
+                  </div>
+                {{ end }}
+              {{ end }}
+            </li>
+          {{ end }}
+        </ol>
+      {{ end }}
+    {{ else }}
+      <div class="pf-v6-c-card pf-m-compact talk-events-empty">
+        <div class="pf-v6-c-card__body">
+          <p>Not given publicly yet — ask me to bring it to your event.</p>
+        </div>
+        <div class="pf-v6-c-card__footer">
+          <a class="pf-v6-c-button pf-m-secondary pf-m-small" href="{{ $mailto | safeURL }}">Invite me to present this talk</a>
+        </div>
+      </div>
+    {{ end }}
+  </section>
+
+  {{ if gt (len $related) 0 }}
+    <section class="talk-section" aria-labelledby="talk-related-heading">
+      <h2 class="section-heading" id="talk-related-heading">Related</h2>
+      <div class="related-grid">
+        {{ range $related }}
+          <article class="pf-v6-c-card pf-m-compact related-card{{ if .url }} entry-card{{ end }}">
+            <div class="related-card-top">
+              <span class="related-type-chip type-{{ .type }}">
+                {{ partial "related-type-icon.html" .type }}
+                <span>{{ .type_label }}</span>
+              </span>
+            </div>
+            <div class="pf-v6-c-card__title">
+              <h3>
+                {{ if .url }}
+                  <a href="{{ .url }}"{{ if .is_external }} rel="noopener"{{ end }}>{{ .title }}{{ if .is_external }} <span aria-hidden="true">↗</span>{{ end }}</a>
+                {{ else }}
+                  {{ .title }}
+                {{ end }}
+              </h3>
+            </div>
+            {{ if or .description .note }}
+              <div class="pf-v6-c-card__body">
+                {{ with .description }}<p>{{ . }}</p>{{ end }}
+                {{ with .note }}<p class="related-card-note">{{ . }}</p>{{ end }}
+              </div>
+            {{ end }}
+          </article>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  <section class="talk-section" aria-labelledby="talk-photos-heading">
+    <h2 class="section-heading" id="talk-photos-heading">Photos from this talk</h2>
+    {{ $photos := .Resources.ByType "image" }}
+    {{ if gt (len $photos) 0 }}
+      <div class="talk-photo-grid">
+        {{ range $photos }}
+          {{ $thumb := .Resize "800x webp q82" }}
+          {{ $full := .Resize "1600x webp q88" }}
+          <figure class="gallery-item">
+            <a class="gallery-link" href="{{ $full.RelPermalink }}">
+              <img
+                src="{{ $thumb.RelPermalink }}"
+                width="{{ $thumb.Width }}"
+                height="{{ $thumb.Height }}"
+                alt="{{ $.Title }} stage photo"
+                loading="lazy"
+                decoding="async">
+            </a>
+          </figure>
+        {{ end }}
+      </div>
+    {{ else }}
+      <div class="gallery-placeholder gallery-placeholder--single">
+        <svg class="gallery-placeholder-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+        </svg>
+        <p class="gallery-placeholder-caption">No stage photos added for this talk yet — drop images into this talk’s bundle folder to display them here.</p>
+      </div>
+    {{ end }}
+  </section>
+</div>
+
+{{ $talks := (where site.RegularPages "Section" "speaking").ByWeight }}
+{{ $prev := false }}
+{{ $next := false }}
+{{ $found := false }}
+{{ range $talks }}
+  {{ if $found }}
+    {{ if not $next }}{{ $next = . }}{{ end }}
+  {{ else if eq .Permalink $.Permalink }}
+    {{ $found = true }}
+  {{ else }}
+    {{ $prev = . }}
+  {{ end }}
+{{ end }}
+{{ if or $prev $next }}
+  <nav class="post-nav" aria-label="Talk navigation">
+    {{ with $prev }}
+      <a class="post-nav-link post-nav-prev" href="{{ .RelPermalink | relURL }}">
+        <span class="post-nav-label"><span aria-hidden="true">←</span> Previous talk</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+    {{ with $next }}
+      <a class="post-nav-link post-nav-next" href="{{ .RelPermalink | relURL }}">
+        <span class="post-nav-label">Next talk <span aria-hidden="true">→</span></span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+  </nav>
+{{ end }}
+
+<p class="back-link"><a href="{{ "/speaking/" | relURL }}"><span aria-hidden="true">←</span> Back to Speaking</a></p>
+{{ end }}

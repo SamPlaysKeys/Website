@@ -1,69 +1,348 @@
 {{ define "main" }}
-{{ $s := .Site.Data.speaking }}
+{{ $site := .Site.Data.site }}
+{{ $areaLabels := dict "security" "Security" "development" "Development" "infrastructure" "Infrastructure" "ai" "AI" }}
+{{ $talks := (where site.RegularPages "Section" "speaking").ByWeight }}
+
 <div class="page-banner speaker-banner">
-  <span class="banner-kicker">Speaker & Presenter</span>
+  <span class="banner-kicker">Speaker &amp; Presenter</span>
   <h1>{{ .Title }}</h1>
-  <p>I speak at conferences and meetups about security, infrastructure, developer enablement, and the human side of technology — with a soft spot for making hard ideas feel approachable.</p>
+  <p>{{ $site.speaking_banner | default (.Content | plainify) }}</p>
+  <div class="banner-actions">
+    <a class="pf-v6-c-button pf-m-primary" href="#invite">Invite me to speak</a>
+    {{ with $site.sessionize }}
+      <a class="pf-v6-c-button pf-m-secondary" href="{{ . }}">Sessionize profile <span aria-hidden="true">↗</span></a>
+    {{ end }}
+    <a class="pf-v6-c-button pf-m-secondary" href="{{ "/speaking/cfp/" | relURL }}">Open CFPs I’m tracking</a>
+  </div>
 </div>
 
 <div class="speaker-intro" id="speaker-profile">
   <div class="pf-v6-c-card speaker-bio">
     <div class="pf-v6-c-card__title"><h2>About me as a speaker</h2></div>
-    <div class="pf-v6-c-card__body">{{ $s.bio | markdownify }}</div>
+    <div class="pf-v6-c-card__body">{{ .Params.bio | markdownify }}</div>
   </div>
   <div class="speaker-side">
-    <div class="pf-v6-c-card speaker-fact">
-      <div class="pf-v6-c-card__title"><h2>Speaker profile</h2></div>
+    <div class="pf-v6-c-card">
+      <div class="pf-v6-c-card__title"><h2>Based in</h2></div>
+      <div class="pf-v6-c-card__body">{{ $site.location }}<br>{{ $site.role }}</div>
+    </div>
+    <div class="pf-v6-c-card">
+      <div class="pf-v6-c-card__title"><h2>Open CFPs</h2></div>
       <div class="pf-v6-c-card__body">
-        <p>Full bio, session details, and event history live on Sessionize.</p>
+        <p>See which conferences and community events are currently on my radar.</p>
       </div>
       <div class="pf-v6-c-card__footer">
-        <a class="pf-v6-c-button pf-m-primary" href="{{ $s.sessionize }}">View Sessionize profile ↗</a>
+        <a class="pf-v6-c-button pf-m-link" href="{{ "/speaking/cfp/" | relURL }}">Open CFPs I’m tracking <span aria-hidden="true">→</span></a>
       </div>
-    </div>
-    <div class="pf-v6-c-card speaker-fact">
-      <div class="pf-v6-c-card__title"><h2>Based in</h2></div>
-      <div class="pf-v6-c-card__body">Raleigh, North Carolina<br>Consultant, Red Hat</div>
     </div>
   </div>
 </div>
 
-<section id="talks" class="speaker-section">
-  <h2 class="section-heading">Selected presentations</h2>
-  <div class="card-grid talk-grid">
-    {{ range $s.talks }}
-      {{ $talk := . }}
-      <article class="pf-v6-c-card talk-card">
-        <span class="talk-area area-{{ .area | lower }}">{{ .area }}</span>
-        <div class="pf-v6-c-card__title"><h3>{{ .title }}</h3></div>
-        {{ with $talk.with }}<p class="talk-with">Co-presented with {{ . }}</p>{{ end }}
-        <div class="pf-v6-c-card__body">{{ .summary }}</div>
-        {{ with .link }}<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ . }}">Session details ↗</a></div>{{ end }}
-        {{ with .extra_link }}<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ . }}">{{ $talk.extra_label | default "Resource" }} ↗</a></div>{{ end }}
-        {{ with $talk.internal_link }}<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ . | relURL }}">Read the write-up →</a></div>{{ end }}
+<section id="appearances" class="speaker-section" aria-labelledby="appearances-heading">
+  <h2 class="section-heading" id="appearances-heading">Upcoming &amp; recent appearances</h2>
+  {{ $today := now.Format "2006-01-02" }}
+  {{ $appearances := slice }}
+  {{ $seenKeys := dict }}
+
+  {{/* 1. Aggregate delivery events from talk front matter (single source of truth) */}}
+  {{ range $talks }}
+    {{ $talk := . }}
+    {{ range (default (slice) $talk.Params.events) }}
+      {{ if ne .placeholder true }}
+        {{ $nd := partial "normalize-event-date.html" .date }}
+        {{ $evUrl := .url | default "" }}
+        {{ $evExt := and (or (hasPrefix $evUrl "http://") (hasPrefix $evUrl "https://")) (not (hasPrefix $evUrl site.BaseURL)) }}
+        {{ $name := .name | default "" }}
+        {{ $key := printf "%s|%s|%s" (lower (trim $name " ")) $nd.sort (lower $talk.Title) }}
+        {{ $seenKeys = merge $seenKeys (dict $key true) }}
+        {{ $appearances = $appearances | append (dict
+          "title" $name
+          "date" $nd.sort
+          "display_date" (.display_date | default $nd.display)
+          "iso_date" $nd.iso
+          "location" (.location | default "")
+          "url" $evUrl
+          "is_external" $evExt
+          "note" (.note | default "")
+          "talk" $talk.Title
+          "talk_url" ($talk.RelPermalink | relURL)
+        ) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{/* 2. Merge standalone appearances from data/events.yml (panels, workshops, etc.) */}}
+  {{ range (default (slice) .Site.Data.events) }}
+    {{ if ne .placeholder true }}
+      {{ $nd := partial "normalize-event-date.html" .date }}
+      {{ $title := .title | default .name | default "" }}
+      {{ $talkTitle := .talk | default "" }}
+      {{ $talkUrl := "" }}
+      {{ with .talk_slug }}
+        {{ with site.GetPage (printf "/speaking/talks/%s" .) }}
+          {{ $talkUrl = .RelPermalink | relURL }}
+          {{ if not $talkTitle }}{{ $talkTitle = .Title }}{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ $key := printf "%s|%s|%s" (lower (trim $title " ")) $nd.sort (lower $talkTitle) }}
+      {{ if not (isset $seenKeys $key) }}
+        {{ $seenKeys = merge $seenKeys (dict $key true) }}
+        {{ $evUrl := .url | default "" }}
+        {{ $evExt := and (or (hasPrefix $evUrl "http://") (hasPrefix $evUrl "https://")) (not (hasPrefix $evUrl site.BaseURL)) }}
+        {{ $appearances = $appearances | append (dict
+          "title" $title
+          "date" $nd.sort
+          "display_date" (.display_date | default $nd.display)
+          "iso_date" $nd.iso
+          "location" (.location | default "")
+          "url" $evUrl
+          "is_external" $evExt
+          "note" (.note | default "")
+          "talk" $talkTitle
+          "talk_url" $talkUrl
+        ) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ $upcoming := slice }}
+  {{ $past := slice }}
+  {{ range $appearances }}
+    {{ if ge .date $today }}
+      {{ $upcoming = $upcoming | append . }}
+    {{ else }}
+      {{ $past = $past | append . }}
+    {{ end }}
+  {{ end }}
+
+  {{ if or (gt (len $upcoming) 0) (gt (len $past) 0) }}
+    {{ if gt (len $upcoming) 0 }}
+      <h3 class="events-group-heading">Upcoming</h3>
+      <ol class="events-timeline">
+        {{ range sort $upcoming "date" "asc" }}
+          {{ $ev := . }}
+          <li class="events-timeline-item pf-v6-c-card">
+            <div class="events-timeline-meta">
+              {{ if $ev.iso_date }}
+                <time class="events-timeline-date" datetime="{{ $ev.iso_date }}">{{ $ev.display_date }}</time>
+              {{ else if $ev.display_date }}
+                <span class="events-timeline-date">{{ $ev.display_date }}</span>
+              {{ end }}
+              <span class="cfp-status status-submitted">Upcoming</span>
+            </div>
+            <h4 class="events-timeline-title">
+              {{ if $ev.url }}<a href="{{ $ev.url }}"{{ if $ev.is_external }} rel="noopener"{{ end }}>{{ $ev.title }}{{ if $ev.is_external }} <span aria-hidden="true">↗</span>{{ end }}</a>{{ else }}{{ $ev.title }}{{ end }}
+            </h4>
+            {{ with $ev.location }}<p class="events-timeline-loc">{{ . }}</p>{{ end }}
+            {{ with $ev.talk }}
+              <p class="events-timeline-talk">
+                Talk:
+                {{ if $ev.talk_url }}
+                  <a href="{{ $ev.talk_url }}">{{ . }}</a>
+                {{ else }}
+                  {{ . }}
+                {{ end }}
+              </p>
+            {{ end }}
+            {{ with $ev.note }}<p class="events-timeline-note">{{ . }}</p>{{ end }}
+          </li>
+        {{ end }}
+      </ol>
+    {{ end }}
+
+    {{ if gt (len $past) 0 }}
+      <h3 class="events-group-heading">Recent &amp; past</h3>
+      <ol class="events-timeline">
+        {{ range sort $past "date" "desc" }}
+          {{ $ev := . }}
+          <li class="events-timeline-item pf-v6-c-card">
+            <div class="events-timeline-meta">
+              {{ if $ev.iso_date }}
+                <time class="events-timeline-date" datetime="{{ $ev.iso_date }}">{{ $ev.display_date }}</time>
+              {{ else if $ev.display_date }}
+                <span class="events-timeline-date">{{ $ev.display_date }}</span>
+              {{ end }}
+              <span class="cfp-status status-accepted">Recent</span>
+            </div>
+            <h4 class="events-timeline-title">
+              {{ if $ev.url }}<a href="{{ $ev.url }}"{{ if $ev.is_external }} rel="noopener"{{ end }}>{{ $ev.title }}{{ if $ev.is_external }} <span aria-hidden="true">↗</span>{{ end }}</a>{{ else }}{{ $ev.title }}{{ end }}
+            </h4>
+            {{ with $ev.location }}<p class="events-timeline-loc">{{ . }}</p>{{ end }}
+            {{ with $ev.talk }}
+              <p class="events-timeline-talk">
+                Talk:
+                {{ if $ev.talk_url }}
+                  <a href="{{ $ev.talk_url }}">{{ . }}</a>
+                {{ else }}
+                  {{ . }}
+                {{ end }}
+              </p>
+            {{ end }}
+            {{ with $ev.note }}<p class="events-timeline-note">{{ . }}</p>{{ end }}
+          </li>
+        {{ end }}
+      </ol>
+    {{ end }}
+  {{ else }}
+    <div class="pf-v6-c-card events-empty-card">
+      <div class="pf-v6-c-card__title"><h3>Say hello if you’d like me at your event</h3></div>
+      <div class="pf-v6-c-card__body">
+        <p>No scheduled appearances are listed right now — I’m actively looking for upcoming conferences, meetups, and workshops. If you’re organizing an event, I’d love to chat.</p>
+      </div>
+      <div class="pf-v6-c-card__footer invite-actions">
+        <a class="pf-v6-c-button pf-m-primary" href="mailto:{{ $site.email }}">Email {{ $site.email }}</a>
+        <a class="pf-v6-c-button pf-m-secondary" href="#invite">Booking details</a>
+      </div>
+    </div>
+  {{ end }}
+</section>
+
+<section id="talks" class="speaker-section" aria-labelledby="talks-heading">
+  <div class="home-section-head">
+    <h2 class="section-heading" id="talks-heading">Selected presentations</h2>
+    <span id="talks-filter-status" class="talks-filter-status" aria-live="polite">Showing all {{ len $talks }} talks.</span>
+  </div>
+
+  <div class="chip-row talk-filter-bar" role="group" aria-label="Filter talks by topic area" data-talk-filter>
+    <button type="button" class="cat-chip is-active" data-area="all" aria-pressed="true">All <span>{{ len $talks }}</span></button>
+    {{ range (slice "security" "development" "infrastructure" "ai") }}
+      {{ $areaKey := . }}
+      {{ $count := len (where $talks "Params.area" $areaKey) }}
+      {{ if gt $count 0 }}
+        <button type="button" class="cat-chip" data-area="{{ $areaKey }}" aria-pressed="false">{{ index $areaLabels $areaKey }} <span>{{ $count }}</span></button>
+      {{ end }}
+    {{ end }}
+  </div>
+
+  <div class="card-grid">
+    {{ range $talks }}
+      {{ $area := lower (default "" .Params.area) }}
+      {{ $areaLabel := index $areaLabels $area | default ($area | title) }}
+      <article class="pf-v6-c-card talk-card talk-card--linked talk-card--interactive" data-talk-card data-area="{{ $area }}">
+        {{ with $areaLabel }}<span class="talk-area area-{{ $area }}">{{ . }}</span>{{ end }}
+        <div class="pf-v6-c-card__title">
+          <h3><a href="{{ .RelPermalink | relURL }}">{{ .Title }}</a></h3>
+        </div>
+        {{ with .Params.co_presenters }}<p class="talk-with">Co-presented with {{ partial "co-presenters.html" (dict "items" . "link" false) }}</p>{{ end }}
+        <div class="pf-v6-c-card__body">{{ .Description | default (.Summary | plainify) }}</div>
+        <div class="pf-v6-c-card__footer talk-card-meta">
+          {{ with (partial "talk-duration.html" .) }}<span>{{ . }}</span>{{ end }}
+          {{ with .Params.level }}<span>{{ . }}</span>{{ end }}
+          <span class="talk-card-cta">Talk details <span aria-hidden="true">→</span></span>
+        </div>
       </article>
     {{ end }}
   </div>
 </section>
 
-<section id="topics" class="speaker-section">
-  <h2 class="section-heading">Topics I speak about</h2>
+<section id="photos" class="speaker-section" aria-labelledby="photos-heading">
+  <h2 class="section-heading" id="photos-heading">On stage</h2>
+  {{ $photoBundle := site.GetPage "/speaking/photos" }}
+  {{ $photoEntries := default (slice) .Site.Data.speaking_photos }}
+  {{ $renderedPhotos := slice }}
+
+  {{ range $photoEntries }}
+    {{ $file := .file }}
+    {{ $res := $.Resources.GetMatch (printf "photos/%s" $file) }}
+    {{ if and (not $res) $photoBundle }}
+      {{ $res = $photoBundle.Resources.GetMatch $file }}
+    {{ end }}
+    {{ if $res }}
+      {{ $renderedPhotos = $renderedPhotos | append (dict "res" $res "alt" (.alt | default $.Title) "caption" (.caption | default "") "event" (.event | default "") "date" (.date | default "")) }}
+    {{ end }}
+  {{ end }}
+
+  <div class="gallery-masonry">
+    {{ range $renderedPhotos }}
+      {{ $res := .res }}
+      {{ $w600 := $res.Resize "600x webp q82" }}
+      {{ $w1000 := $res.Resize "1000x webp q84" }}
+      {{ $full := $res.Resize "1600x webp q88" }}
+      <figure class="gallery-item">
+        <a
+          class="gallery-link"
+          href="{{ $full.RelPermalink }}"
+          data-lightbox-item
+          data-full-src="{{ $full.RelPermalink }}"
+          data-alt="{{ .alt }}"
+          data-caption="{{ .caption }}"
+          data-event="{{ .event }}"
+          data-date="{{ .date }}">
+          <img
+            src="{{ $w600.RelPermalink }}"
+            srcset="{{ $w600.RelPermalink }} 600w, {{ $w1000.RelPermalink }} 1000w"
+            sizes="(max-width: 900px) 100vw, 33vw"
+            width="{{ $w600.Width }}"
+            height="{{ $w600.Height }}"
+            alt="{{ .alt }}"
+            loading="lazy"
+            decoding="async">
+        </a>
+        {{ $photo := . }}
+        {{ if or .caption .event }}
+          <figcaption class="gallery-caption">
+            {{ with .caption }}<span>{{ . }}</span>{{ end }}
+            {{ with .event }}<small>{{ . }}{{ with $photo.date }} · {{ . }}{{ end }}</small>{{ end }}
+          </figcaption>
+        {{ end }}
+      </figure>
+    {{ end }}
+
+    {{ $photoCount := len $renderedPhotos }}
+    {{ if lt $photoCount 6 }}
+      {{ range $i := seq 1 (sub 6 $photoCount) }}
+        <div class="gallery-placeholder{{ if eq (mod $i 2) 0 }} gallery-placeholder--tall{{ end }}" aria-hidden="true">
+          <svg class="gallery-placeholder-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+          </svg>
+          <p class="gallery-placeholder-caption">Photo slot — drop an image in <code>content/speaking/photos/</code> and add it to <code>data/speaking_photos.yml</code></p>
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+
+  <dialog class="gallery-lightbox" id="speaking-lightbox" aria-label="Stage photo viewer">
+    <div class="lightbox-inner">
+      <div class="lightbox-toolbar">
+        <div class="lightbox-nav">
+          <button type="button" class="pf-v6-c-button pf-m-secondary" data-lightbox-prev aria-label="Previous photo">← Prev</button>
+          <button type="button" class="pf-v6-c-button pf-m-secondary" data-lightbox-next aria-label="Next photo">Next →</button>
+        </div>
+        <button type="button" class="pf-v6-c-button pf-m-plain lightbox-close" data-lightbox-close aria-label="Close photo viewer">✕</button>
+      </div>
+      <figure class="lightbox-figure">
+        <img data-lightbox-img src="" alt="">
+        <figcaption>
+          <p class="lightbox-caption" data-lightbox-caption></p>
+          <p class="lightbox-meta" data-lightbox-meta></p>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
+</section>
+
+<section id="topics" class="speaker-section" aria-labelledby="topics-heading">
+  <h2 class="section-heading" id="topics-heading">Topics I speak about</h2>
   <div class="chip-row chip-row-large">
-    {{ range $s.topics }}<span class="cat-chip">{{ . }}</span>{{ end }}
+    {{ range .Params.topics }}<span class="cat-chip">{{ . }}</span>{{ end }}
   </div>
 </section>
 
-<section id="invite" class="speaker-section">
+<section id="invite" class="speaker-section" aria-labelledby="invite-heading">
   <div class="pf-v6-c-card invite-card">
-    <div class="pf-v6-c-card__title"><h2>Invite me to speak</h2></div>
+    <div class="pf-v6-c-card__title"><h2 id="invite-heading">Invite me to speak</h2></div>
     <div class="pf-v6-c-card__body">
-      <p>Looking for a speaker for your conference, meetup, or internal event? Reach out and let's talk about the audience, the format, and the topic that fits.</p>
+      <p>Looking for a speaker for your conference, meetup, or internal event? Reach out and let’s talk about the audience, the format, and the topic that fits.</p>
       <p class="invite-actions">
-        <a class="pf-v6-c-button pf-m-primary" href="mailto:{{ $s.email }}">Email {{ $s.email }}</a>
-        <a class="pf-v6-c-button pf-m-secondary" href="{{ $s.linkedin }}">Connect on LinkedIn ↗</a>
-        <a class="pf-v6-c-button pf-m-secondary" href="{{ $s.sessionize }}">Sessionize profile ↗</a>
+        <a class="pf-v6-c-button pf-m-primary" href="mailto:{{ $site.email }}">Email {{ $site.email }}</a>
+        <a class="pf-v6-c-button pf-m-secondary" href="{{ $site.linkedin }}">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        {{ with $site.sessionize }}
+          <a class="pf-v6-c-button pf-m-secondary" href="{{ . }}">Sessionize profile <span aria-hidden="true">↗</span></a>
+        {{ end }}
       </p>
     </div>
   </div>
 </section>
+
+<script src="{{ "js/speaking.js" | relURL }}" defer></script>
 {{ end }}

@@ -1,0 +1,13 @@
+# Stage and event photos for the /speaking/ "On stage" gallery.
+# Drop image files (jpg, png, webp) into content/speaking/photos/ and list them here.
+#
+# Example entry:
+# - file: "self-2026-stage.jpg"
+#   alt: "Sam Fleming presenting on stage at SouthEast Linux Fest 2026"
+#   caption: "Pairing OpenBao dynamic secrets with Tailscale at SouthEast Linux Fest"
+#   event: "SouthEast Linux Fest 2026"
+#   date: "2026-06-13"
+- file: "tailscale-up-speaking.jpg"
+  alt: "Man in glasses at a microphone speaking, gesturing with one hand, with a sticker-covered laptop in front and a patterned wall behind"
+  caption: "Speaking at Tailscale Up"
+  # TODO: add date/event

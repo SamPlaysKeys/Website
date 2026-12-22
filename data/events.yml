@@ -1,0 +1,26 @@
+# Standalone speaking appearances for the /speaking/ timeline.
+#
+# NOTE: Talk deliveries belong in each talk's own front matter under `events:`
+# (content/speaking/talks/<slug>/index.md), which is the single source of truth
+# and is automatically aggregated into the /speaking/ timeline.
+#
+# Use this file ONLY for appearances that are NOT tied to a specific talk page
+# (for example: panels, workshops, podcasts, guest lectures, or community roundtables).
+# Entries with `placeholder: true` are hidden in all builds.
+#
+# Example entry:
+# - title: "Raleigh Security Panel"
+#   date: "2026-09-15"               # YYYY-MM-DD or YYYY-MM (used for sorting & Upcoming/Recent split)
+#   display_date: "September 15, 2026" # optional human-readable override
+#   location: "Raleigh, NC"          # optional
+#   talk: "Panel: Practical Homelab Security" # optional description/session name
+#   url: "https://example.com/panel" # optional event link
+#   note: "Moderator & panelist"     # optional
+#   placeholder: false
+#
+- title: "Example Conference (Placeholder)"
+  date: "2026-09-01"
+  display_date: "September 2026"
+  location: "Raleigh, NC"
+  talk: "Example Panel"
+  placeholder: true
