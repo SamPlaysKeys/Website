@@ -1,6 +1,7 @@
 ---
 title: "Enhancing Customer Engagement through Digital Transformation"
 date: 2025-11-04
+description: "How cloud platforms, personalization, multi-channel support, and real-time feedback help businesses build stronger customer engagement."
 draft: false
 "blog/categories":
     - Technology

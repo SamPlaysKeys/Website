@@ -1,6 +1,10 @@
 ---
 title: "Blog"
+description: "Writing on technology, security, ADHD in engineering, developer workflows, and homelab lessons."
 draft: false
+outputs:
+  - HTML
+  - RSS
 ---
 
-Thoughts, ideas, opinions, and mistakes from an ADHD consultant’s adventures. All posts are Markdown and every post keeps its old `/p/<slug>/` path under `/blog`.
+Thoughts, field notes, opinions, and lessons learned from an ADHD engineer and consultant.

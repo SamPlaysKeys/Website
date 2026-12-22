@@ -1,0 +1,94 @@
+{{- $page := . -}}
+{{- $warn := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $warn = .warn | default false -}}
+{{- end -}}
+
+{{- $typeLabels := dict
+  "post" "Blog post"
+  "ai-workspace" "AI Workspace"
+  "repo" "Repository"
+  "slides" "Slides"
+  "video" "Video"
+  "article" "Article"
+  "tool" "Tool"
+  "other" "Related"
+-}}
+{{- $schemaTypes := dict
+  "post" "BlogPosting"
+  "ai-workspace" "CreativeWork"
+  "repo" "SoftwareSourceCode"
+  "slides" "PresentationDigitalDocument"
+  "video" "VideoObject"
+  "article" "Article"
+  "tool" "SoftwareApplication"
+  "other" "CreativeWork"
+-}}
+
+{{- $resolved := slice -}}
+{{- range $item := (default (slice) $page.Params.related) -}}
+  {{- if ne $item.hidden true -}}
+    {{- $rawType := lower (trim (printf "%v" ($item.type | default "")) " ") -}}
+    {{- $type := $rawType -}}
+    {{- if not $type -}}
+      {{- $type = cond (ne ($item.ref | default "") "") "post" "other" -}}
+    {{- end -}}
+    {{- if not (isset $typeLabels $type) -}}
+      {{- $type = "other" -}}
+    {{- end -}}
+
+    {{- $title := $item.title | default "" -}}
+    {{- $desc := $item.description | default "" -}}
+    {{- $url := $item.url | default "" -}}
+    {{- $fullUrl := "" -}}
+    {{- $note := $item.note | default "" -}}
+    {{- $refResolved := true -}}
+
+    {{- with $item.ref -}}
+      {{- $refSlug := trim (printf "%v" .) " /" -}}
+      {{- $refPage := site.GetPage (printf "/blog/p/%s" $refSlug) -}}
+      {{- if $refPage -}}
+        {{- if not $title }}{{ $title = $refPage.Title }}{{ end -}}
+        {{- if not $desc -}}
+          {{- $desc = $refPage.Description | default ($refPage.Summary | plainify | truncate 180) -}}
+        {{- end -}}
+        {{- if not $url -}}
+          {{- $url = $refPage.RelPermalink | relURL -}}
+          {{- $fullUrl = $refPage.Permalink -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $refResolved = false -}}
+        {{- if $warn -}}
+          {{- warnf "Talk %q: related ref %q could not be resolved at /blog/p/%s" $page.File.Path $refSlug $refSlug -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- if and $url (not $fullUrl) -}}
+      {{- if or (hasPrefix $url "http://") (hasPrefix $url "https://") -}}
+        {{- $fullUrl = $url -}}
+      {{- else -}}
+        {{- $fullUrl = $url | absURL -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $isExternal := and (or (hasPrefix $url "http://") (hasPrefix $url "https://")) (not (hasPrefix $url site.BaseURL)) -}}
+
+    {{- if and $refResolved (ne $title "") -}}
+      {{- $resolved = $resolved | append (dict
+        "title" $title
+        "type" $type
+        "type_label" (index $typeLabels $type)
+        "schema_type" (index $schemaTypes $type)
+        "url" $url
+        "full_url" $fullUrl
+        "is_external" $isExternal
+        "description" $desc
+        "note" $note
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $resolved -}}

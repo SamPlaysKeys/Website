@@ -1,0 +1,21 @@
+{{- $page := . -}}
+{{- $heading := "h2" -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $heading = .heading | default "h2" -}}
+{{- end -}}
+<article class="pf-v6-c-card entry-card">
+  <div class="pf-v6-c-card__title">
+    {{ if eq $heading "h3" }}
+      <h3><a href="{{ $page.RelPermalink | relURL }}">{{ $page.Title }}</a></h3>
+    {{ else }}
+      <h2><a href="{{ $page.RelPermalink | relURL }}">{{ $page.Title }}</a></h2>
+    {{ end }}
+  </div>
+  {{ if and $page.IsPage (not $page.Date.IsZero) }}
+    <p class="entry-date"><time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "January 2, 2006" }}</time></p>
+  {{ end }}
+  <div class="pf-v6-c-card__body">
+    {{ with $page.Description }}{{ . }}{{ else }}{{ $page.Summary | plainify | truncate 220 }}{{ end }}
+  </div>
+</article>

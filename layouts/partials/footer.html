@@ -1,5 +1,12 @@
+{{ $s := .Site.Data.site }}
 <footer class="site-footer">
-  <div class="pf-v6-l-container">
-    <p>© {{ now.Year }} Sam Fleming · <a href="{{ "/index.xml" | relURL }}">RSS</a> · <a href="https://github.com/SamPlaysKeys/Website">Source on GitHub</a></p>
+  <div class="site-footer-inner">
+    <p>© {{ now.Year }} {{ $s.author }}</p>
+    <ul class="site-footer-links">
+      <li><a href="{{ "/blog/index.xml" | relURL }}">RSS</a></li>
+      <li><a href="mailto:{{ $s.email }}">{{ $s.email }}</a></li>
+      <li><a href="{{ $s.github_repo }}">Source on GitHub</a></li>
+      <li><a href="{{ $s.linkedin }}">LinkedIn</a></li>
+    </ul>
   </div>
 </footer>

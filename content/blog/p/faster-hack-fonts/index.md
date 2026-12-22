@@ -1,6 +1,7 @@
 ---
 title: "Faster Hack Fonts"
 date: 2025-10-01
+description: "Turning a 2 AM font-installation annoyance into a one-command Git repository for installing Hack and Nerd Font variants on macOS and Linux."
 draft: false
 "blog/categories":
     - Development

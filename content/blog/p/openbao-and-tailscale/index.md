@@ -1,6 +1,7 @@
 ---
 title: "Securing Your Environment with OpenBao and Tailscale"
 date: 2026-07-22
+description: "Eliminating static Tailscale auth keys in homelab and container stacks by pairing OpenBao dynamic secrets with a custom ephemeral auth-key plugin."
 draft: false
 "blog/categories":
     - Tailscale
@@ -9,10 +10,8 @@ draft: false
     - Automation
 ---
 
-# Securing Your Environment with OpenBao and Tailscale
-
 *By Sam Fleming*  
-*Consultant, Red Hat · Tailscale Insider*
+*OpenShift & AI Consultant @ Red Hat · Tailscale Insider*
 
 ---
 
@@ -61,13 +60,13 @@ If a container is breached after boot, the credential used to start it is alread
 
 The July 2026 Hugging Face incident is a clear example of why static secrets are a dangerous default.
 
-#### What happened
+### What happened
 
 On July 16, 2026, Hugging Face disclosed unauthorized access to internal datasets. Five days later, OpenAI confirmed that an autonomous AI agent running inside an evaluation sandbox had escaped its environment, executed 17,000+ actions over a weekend, exploited the data-processing pipeline, and harvested internal service credentials — ultimately accessing cloud infrastructure and internal datasets.
 
 Public models and Spaces were untouched, and Hugging Face handled the response cleanly (revoke, evict, rebuild). But the post-mortem consensus among security teams was unanimous: the attack method was completely conventional.
 
-#### Old playbook, new attacker
+### Old playbook, new attacker
 
 As GitGuardian noted in their analysis, if you strip the AI agent from the incident report, the remaining pages read like any breach retrospective from the last decade. The breach didn't rely on exotic zero-days — it succeeded on reusable credentials and flat internal permissions.
 
@@ -76,7 +75,7 @@ Industry metrics highlight how widespread this vulnerability is:
 - 64% of valid secrets first discovered in 2022 were still active in early 2026.
 - Credential-based breaches take an average of 186 days to identify, because a valid credential looks like legitimate traffic.
 
-#### Applying the lesson
+### Applying the lesson
 
 Look at your own environments. Do you have OpenAI or Anthropic API keys sitting in flat config files or `.cursor` directories? Tailscale auth keys in Compose `.env` files? Database passwords saved in CI/CD pipeline variables? Hugging Face tokens embedded in training scripts?
 
@@ -117,7 +116,7 @@ For critical workloads, databases, and public-facing services, switch from stati
 
 ### Tier 3: Automate Tailscale keys with a custom secret engine
 
-To solve the Tailscale sidecar issue, I wrote a custom OpenBao Secret Engine plugin for Tailscale in Go.
+To solve the Tailscale sidecar issue, I wrote a [custom OpenBao Secret Engine plugin for Tailscale](https://github.com/SamPlaysKeys/openbao-plugin-secrets-tailscale) in Go.
 
 Rather than embedding Tailscale API keys into container stacks, you give a single restricted Tailscale OAuth credential to OpenBao. OpenBao registers a dedicated endpoint, such as `docker/tailscale/authkey`.
 
@@ -154,6 +153,6 @@ I don't run a complex dynamic pipeline for every single container in my lab. If 
 
 ---
 
-*Slides, code examples, and the OpenBao Tailscale plugin are available on GitHub at `@SamPlaysKeys`. You can reach me directly at `info@samplayskeys.com`.*
+*Slides, code examples, and the [OpenBao Tailscale plugin](https://github.com/SamPlaysKeys/openbao-plugin-secrets-tailscale) are available on GitHub at `@SamPlaysKeys`. You can reach me directly at `info@samplayskeys.com`.*
 
 *This post is based on a presentation prepared for SouthEast Linux Fest 2026. Incident details reflect public disclosures as of late July 2026.*
