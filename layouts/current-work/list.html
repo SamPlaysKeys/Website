@@ -15,20 +15,46 @@
       {{ with .Params.image }}{{ $imgRes = $projPage.Resources.GetMatch . }}{{ end }}
       <article class="pf-v6-c-card entry-card project-card">
         {{ if $imgRes }}
-          {{ $card1x := $imgRes.Fill "640x360 Top webp q82" }}
-          {{ $card2x := $imgRes.Fill "960x540 Top webp q84" }}
-          <div class="project-card-media">
-            <img
-              class="project-card-img"
-              src="{{ $card1x.RelPermalink }}"
-              srcset="{{ $card1x.RelPermalink }} 640w, {{ $card2x.RelPermalink }} 960w"
-              sizes="(max-width: 900px) 100vw, 420px"
-              width="{{ $card1x.Width }}"
-              height="{{ $card1x.Height }}"
-              alt=""
-              loading="lazy"
-              decoding="async">
-          </div>
+          {{ $isRaster := in (slice "png" "jpeg" "webp" "gif" "tiff" "bmp") $imgRes.MediaType.SubType }}
+          {{ if $isRaster }}
+            {{ $card1x := $imgRes.Fill "640x360 Top webp q82" }}
+            {{ $card2x := $imgRes.Fill "960x540 Top webp q84" }}
+            <div class="project-card-media">
+              <img
+                class="project-card-img"
+                src="{{ $card1x.RelPermalink }}"
+                srcset="{{ $card1x.RelPermalink }} 640w, {{ $card2x.RelPermalink }} 960w"
+                sizes="(max-width: 900px) 100vw, 420px"
+                width="{{ $card1x.Width }}"
+                height="{{ $card1x.Height }}"
+                alt=""
+                loading="lazy"
+                decoding="async">
+            </div>
+          {{ else }}
+            {{ $svgW := "" }}
+            {{ $svgH := "" }}
+            {{ if in (slice "svg" "svg+xml") $imgRes.MediaType.SubType }}
+              {{ $vb := findRE `viewBox=["']([^"']+)["']` $imgRes.Content 1 }}
+              {{ if gt (len $vb) 0 }}
+                {{ $nums := findRE `[0-9]+(?:\.[0-9]+)?` (index $vb 0) }}
+                {{ if ge (len $nums) 4 }}
+                  {{ $svgW = index $nums 2 }}
+                  {{ $svgH = index $nums 3 }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
+            <div class="project-card-media project-card-media--contain">
+              <img
+                class="project-card-img"
+                src="{{ $imgRes.RelPermalink }}"
+                {{- with $svgW }} width="{{ . }}"{{ end }}
+                {{- with $svgH }} height="{{ . }}"{{ end }}
+                alt=""
+                loading="lazy"
+                decoding="async">
+            </div>
+          {{ end }}
         {{ else }}
           {{ $glyph := .Params.language | default (substr .Title 0 2) }}
           <div class="project-card-media project-card-fallback project-card-fallback--{{ $status }}" aria-hidden="true">

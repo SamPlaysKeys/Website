@@ -17,17 +17,28 @@
   {{- end -}}
 {{- end -}}
 {{- $ogImage := "" -}}
+{{- $ldImage := "" -}}
 {{- with .Params.image -}}
   {{- $imgRes := $.Resources.GetMatch . -}}
   {{- if $imgRes -}}
-    {{- $ogImage = $imgRes.Permalink -}}
+    {{- $ldImage = $imgRes.Permalink -}}
+    {{- if not (in (slice "svg" "svg+xml") $imgRes.MediaType.SubType) -}}
+      {{- $ogImage = $imgRes.Permalink -}}
+    {{- end -}}
   {{- else -}}
-    {{- $ogImage = . | absURL -}}
+    {{- $ldImage = . | absURL -}}
+    {{- if not (hasSuffix (lower .) ".svg") -}}
+      {{- $ogImage = $ldImage -}}
+    {{- end -}}
   {{- end -}}
-{{- else -}}
+{{- end -}}
+{{- if not $ogImage -}}
   {{- with $s.headshot -}}
     {{- $ogImage = . | absURL -}}
   {{- end -}}
+{{- end -}}
+{{- if not $ldImage -}}
+  {{- $ldImage = $ogImage -}}
 {{- end -}}
 {{- $isPost := and .IsPage (eq .Section "blog") -}}
 {{- $isTalk := and .IsPage (eq .Section "speaking") -}}
@@ -163,8 +174,8 @@
   {{- end -}}
   {{- $projLD = merge $projLD (dict "license" $lic) -}}
 {{- end -}}
-{{- if $ogImage -}}
-  {{- $projLD = merge $projLD (dict "image" $ogImage) -}}
+{{- if $ldImage -}}
+  {{- $projLD = merge $projLD (dict "image" $ldImage) -}}
 {{- end -}}
 <script type="application/ld+json">{{ $projLD | jsonify | safeJS }}</script>
 {{- end }}
