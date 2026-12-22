@@ -19,7 +19,8 @@
       </div>
     </div>
 
-    <figure class="uma-stage">
+    <div class="uma-stage">
+      {{/* TODO: Add artist/source credit for GoldShip404.png if applicable. */}}
       {{ with resources.Get "img/GoldShip404.png" }}
         {{ $w600 := .Resize "600x webp q84" }}
         {{ $w900 := .Resize "900x webp q85" }}
@@ -36,7 +37,7 @@
               src="{{ $fallback.RelPermalink }}"
               width="{{ $fallback.Width }}"
               height="{{ $fallback.Height }}"
-              alt="Gold Ship, an Umamusume character with long silver hair and horse ears in a red uniform and white boots, stands on a stepladder with a hanging red toolbox and reaches a wrench up to a crooked orange 404 sign while sparks fly and a nut pops off the corner."
+              alt="Gold Ship, an Umamusume character with long silver hair and horse ears in a red uniform and white boots, stands on a stepladder with a hanging red toolbox and reaches a wrench up to a crooked orange 404 sign while sparks fly and a nut pops off the corner. UmaMusume is the property of Cygames, inc."
               loading="eager"
               decoding="async">
           </picture>
@@ -50,12 +51,8 @@
           </button>
         </div>
       {{ end }}
-      <figcaption class="uma-caption">
-        <span class="uma-touch-hint">Psst… try poking the wrench.</span>
-        {{/* TODO: Add artist/source credit for GoldShip404.png if applicable. */}}
-        <span class="uma-credit">Gold Ship fan art. Umamusume: Pretty Derby and its characters are the property of Cygames, Inc.; this is an unofficial, non-commercial fan site.</span>
-      </figcaption>
-    </figure>
+      <p class="uma-touch-hint">Psst… try poking the wrench.</p>
+    </div>
   </div>
 </section>
 

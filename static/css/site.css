@@ -1062,14 +1062,13 @@ button.cat-chip { cursor: pointer; }
 .uma-bubble-text { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text); }
 .uma-extra-line { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--accent-text); font-weight: 600; }
 .uma-stage {
-  margin: 0;
   justify-self: center;
   width: 100%;
   max-width: calc(min(75vh, 40rem) * 0.75 + 1.5rem);
   background: var(--uma-frame-bg);
   border: 1px solid var(--border);
   border-radius: var(--uma-frame-radius);
-  padding: 0.75rem 0.75rem 0.9rem;
+  padding: 0.75rem;
   box-shadow: var(--shadow);
   color: var(--text);
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
@@ -1136,22 +1135,13 @@ button.cat-chip { cursor: pointer; }
 .uma-wrench-hotspot.is-sparkling::after {
   animation: uma-wrench-sparkle 450ms ease-out;
 }
-.uma-caption {
-  display: grid;
-  gap: 0.35rem;
-  margin-top: 0.75rem;
-  text-align: center;
-}
 .uma-touch-hint {
   display: none;
+  margin: 0.65rem 0 0;
+  text-align: center;
   font-size: 0.8rem;
   color: var(--accent-text);
   font-style: italic;
-}
-.uma-credit {
-  font-size: 0.74rem;
-  line-height: 1.4;
-  color: var(--muted);
 }
 @media (hover: none) {
   .uma-touch-hint { display: block; }
