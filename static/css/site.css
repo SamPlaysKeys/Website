@@ -15,7 +15,7 @@
   --header-link: #cbd5e1;
   --header-btn-color: #e2e8f0;
   --header-border: rgba(255, 255, 255, 0.08);
-  --brand-mark-bg: #eef4ff;
+  --brand-mark-bg: #ff8a4c;
   --brand-mark-border: rgba(255, 255, 255, 0.18);
   --sidebar-bg: #111b2d;
   --sidebar-active: #1d2d4a;
@@ -190,8 +190,10 @@ html.pf-v6-theme-dark {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
-body { background: var(--page-bg); color: var(--text); }
+html, body { margin: 0; height: auto; min-height: 100%; }
+/* Paint --page-bg on html: PatternFly's :root container-type stops body background propagating to the canvas, and height: 100% would clip it at 100vh. */
+html { background-color: var(--page-bg); }
+body { color: var(--text); }
 
 /* Ensure PatternFly skip-to-content is visible on keyboard focus */
 .pf-v6-c-skip-to-content:focus {
@@ -242,6 +244,7 @@ body { background: var(--page-bg); color: var(--text); }
   grid-template-columns: 16.5rem minmax(0, 1fr);
   grid-template-rows: 3.5rem minmax(0, 1fr);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .shell-header {
