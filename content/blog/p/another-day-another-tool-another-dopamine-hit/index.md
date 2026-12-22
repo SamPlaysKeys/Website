@@ -1,6 +1,7 @@
 ---
 title: "Another Day, Another Tool, Another Dopamine Hit"
 date: 2025-06-13
+description: "Reflections on the ADHD cycle of switching productivity apps and note-taking tools, and why treating them as temporary scaffolding beats chasing perfection."
 draft: false
 "blog/categories":
     - ADHD

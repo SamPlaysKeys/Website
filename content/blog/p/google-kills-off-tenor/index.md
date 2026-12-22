@@ -1,6 +1,7 @@
 ---
 title: "Google kills off Tenor Gif integrations"
 date: 2026-06-30
+description: "Google shutting down the Tenor GIF API joins Google Domains and Google Podcasts as another reminder: if you don't host a dependency, you don't control it."
 draft: false
 "blog/categories":
     - Technology

@@ -1,10 +1,9 @@
 {
   "name": "website",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Static website for samplayskeys.com built with Hugo and PatternFly 6.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"No automated JS tests configured\""
   },
   "repository": {
     "type": "git",
@@ -16,7 +15,7 @@
     "url": "https://github.com/SamPlaysKeys/Website/issues"
   },
   "homepage": "https://github.com/SamPlaysKeys/Website#readme",
-  "dependencies": {
+  "devDependencies": {
     "@patternfly/patternfly": "^6.7.0"
   }
 }

@@ -1,17 +1,15 @@
-# Starter entries for the Current Work sidebar. Replace these with real projects.
-- name: "Project One"
-  slug: project-one
+# Entries for the Current Work sidebar.
+# Each slug maps to content/current-work/<slug>/index.md.
+# Status values: active | planning | researching
+- name: "UMA OS"
+  slug: uma-multi-agent-orchestration-system
   status: active
-  summary: "Starter project — replace with a one-line description."
-- name: "Project Two"
-  slug: project-two
-  status: planning
-  summary: "Starter project — replace with a one-line description."
-- name: "Project Three"
-  slug: project-three
+- name: "Folder Note Revamped"
+  slug: obsidian-folder-note-revamped
   status: active
-  summary: "Starter project — replace with a one-line description."
-- name: "Project Four"
-  slug: project-four
-  status: researching
-  summary: "Starter project — replace with a one-line description."
+- name: "IP WHOIS Tool"
+  slug: ip-whois-tool
+  status: active
+- name: "AI Workspace"
+  slug: ai-workspace
+  status: active

@@ -1,0 +1,191 @@
+{{ define "main" }}
+<div class="page-banner">
+  <span class="banner-kicker">Call for papers tracker</span>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description | default "Open calls for papers and presentations I'm tracking, with deadlines and submission status." }}</p>
+</div>
+
+{{ $issues := slice }}
+{{ $fetchFailed := false }}
+{{ $isCI := ne (os.Getenv "CI") "" }}
+{{ $url := "https://api.github.com/repos/SamPlaysKeys/Website/issues?state=all&per_page=100&labels=cfp&creator=SamPlaysKeys" }}
+{{ $token := os.Getenv "GH_TOKEN" }}
+{{ $headers := dict "Accept" "application/vnd.github+json" "User-Agent" "samplayskeys-website" }}
+{{ if $token }}{{ $headers = dict "Accept" "application/vnd.github+json" "User-Agent" "samplayskeys-website" "Authorization" (printf "Bearer %s" $token) }}{{ end }}
+{{ $opts := dict
+  "headers" $headers
+  "key" (printf "cfp-issues-%s" (now.Format "2006-01-02-15"))
+  "timeout" "10s"
+}}
+{{ with try (resources.GetRemote $url $opts) }}
+  {{ with .Err }}
+    {{ $fetchFailed = true }}
+    {{ if $isCI }}
+      {{ errorf "CFP issues fetch failed in CI: %s" . }}
+    {{ else }}
+      {{ warnf "CFP issues unavailable: %s" . }}
+    {{ end }}
+  {{ else with .Value }}
+    {{ $parsed := try (. | transform.Unmarshal) }}
+    {{ with $parsed.Err }}
+      {{ $fetchFailed = true }}
+      {{ if $isCI }}
+        {{ errorf "CFP issues JSON parse failed in CI: %s" . }}
+      {{ else }}
+        {{ warnf "CFP issues parse error: %s" . }}
+      {{ end }}
+    {{ else }}
+      {{ $payload := $parsed.Value }}
+      {{ if not (reflect.IsSlice $payload) }}
+        {{ $fetchFailed = true }}
+        {{ if $isCI }}
+          {{ errorf "CFP issues unexpected response shape in CI" }}
+        {{ else }}
+          {{ warnf "CFP issues: unexpected non-array response" }}
+        {{ end }}
+      {{ else }}
+        {{ if eq (len $payload) 100 }}
+          {{ warnf "CFP issues returned 100 results (GitHub API page limit); pagination may be needed." }}
+        {{ end }}
+        {{ range $payload }}
+          {{ if not .pull_request }}
+            {{ $body := default "" .body }}
+            {{ $deadline := "9999-12-31" }}
+            {{ $dm := findRESubmatch `(?is)### Deadline[^\n]{0,80}\n\s*(?:\n\s*)?(\d{4}-\d{2}-\d{2})` $body }}
+            {{ if gt (len $dm) 0 }}{{ $deadline = index (index $dm 0) 1 }}{{ end }}
+            {{ $eventdate := "" }}
+            {{ $em := findRESubmatch `(?is)### Event date[^\n]{0,80}\n\s*(?:\n\s*)?([^\n]+)` $body }}
+            {{ if gt (len $em) 0 }}{{ $eventdate = trim (index (index $em 0) 1) " " }}{{ end }}
+            {{ $submission := "" }}
+            {{ $lm := findRESubmatch `(?is)### Submission link[^\n]{0,80}\n\s*(?:\n\s*)?(https?://[^\s\)]+)` $body }}
+            {{ if gt (len $lm) 0 }}{{ $submission = index (index $lm 0) 1 }}{{ end }}
+            {{ $status := "todo" }}
+            {{ $sm := findRESubmatch `(?is)### Status[^\n]{0,80}\n\s*(?:\n\s*)?(todo|submitted|declined|accepted)` $body }}
+            {{ if gt (len $sm) 0 }}{{ $status = lower (index (index $sm 0) 1) }}{{ end }}
+            {{ $details := "" }}
+            {{ $tm := findRESubmatch `(?is)### Details[^\n]{0,80}\n(?:\s*\n)*\s*([\s\S]+)` $body }}
+            {{ if gt (len $tm) 0 }}{{ $details = trim (index (index $tm 0) 1) " \n" }}{{ end }}
+            {{ $sortPast := "0000-00-00" }}
+            {{ if ne $deadline "9999-12-31" }}
+              {{ $sortPast = $deadline }}
+            {{ else if .closed_at }}
+              {{ $sortPast = substr .closed_at 0 10 }}
+            {{ else if .created_at }}
+              {{ $sortPast = substr .created_at 0 10 }}
+            {{ end }}
+            {{/* Declined CFPs are intentionally excluded before counting, splitting, or rendering so they never appear publicly. */}}
+            {{ if ne $status "declined" }}
+              {{ $issues = $issues | append (dict
+                "title" .title
+                "url" .html_url
+                "state" .state
+                "deadline" $deadline
+                "sort_past" $sortPast
+                "eventdate" $eventdate
+                "submission" $submission
+                "status" $status
+                "details" $details
+              ) }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{ $fetchFailed = true }}
+    {{ if $isCI }}
+      {{ errorf "CFP issues fetch returned empty response in CI" }}
+    {{ else }}
+      {{ warnf "CFP issues: empty response" }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $today := now.Format "2006-01-02" }}
+{{ $upcoming := slice }}
+{{ $past := slice }}
+{{ range $issues }}
+  {{ if and (eq .state "open") (or (eq .deadline "9999-12-31") (ge .deadline $today)) }}
+    {{ $upcoming = $upcoming | append . }}
+  {{ else }}
+    {{ $past = $past | append . }}
+  {{ end }}
+{{ end }}
+
+{{ $needs := 0 }}
+{{ range $upcoming }}{{ if eq .status "todo" }}{{ $needs = add $needs 1 }}{{ end }}{{ end }}
+{{ $statusLabels := dict "todo" "Needs submission" "submitted" "Submitted" "accepted" "Accepted" }}
+
+<div class="pf-v6-c-card cfp-summary">
+  <div class="pf-v6-c-card__title"><h2>Submission queue</h2></div>
+  <div class="pf-v6-c-card__body">
+    {{ if $fetchFailed }}
+      CFP data is temporarily unavailable.
+    {{ else if gt $needs 0 }}
+      <strong>{{ $needs }}</strong> open CFP{{ if ne $needs 1 }}s{{ end }} still need{{ if eq $needs 1 }}s{{ end }} a submission.
+    {{ else if eq (len $issues) 0 }}
+      No public CFPs to show right now.
+      <p>When active CFPs are added, they appear here sorted by deadline, soonest first.</p>
+    {{ else if eq (len $upcoming) 0 }}
+      No upcoming CFPs right now.
+      <p>When new CFPs are added, they appear here sorted by deadline, soonest first.</p>
+    {{ else }}
+      All upcoming CFPs are submitted or accepted.
+    {{ end }}
+  </div>
+</div>
+
+{{ if gt (len $upcoming) 0 }}
+  <section class="cfp-group" aria-labelledby="cfp-upcoming-heading">
+    <h2 class="section-heading" id="cfp-upcoming-heading">Upcoming ({{ len $upcoming }})</h2>
+    <div class="pf-v6-l-stack">
+      {{ range sort $upcoming "deadline" "asc" }}
+        <article class="pf-v6-c-card pf-m-compact entry-card cfp-card">
+          <div class="pf-v6-c-card__title"><h3><a href="{{ .url }}">{{ .title }}</a></h3></div>
+          <div class="pf-v6-c-card__body">
+            <p class="cfp-meta">
+              {{ if ne .deadline "9999-12-31" }}<span class="cfp-deadline">Closes {{ .deadline }}</span>{{ else }}<span class="cfp-deadline">Deadline not set</span>{{ end }}
+              {{ with .eventdate }}<span>Event {{ . | truncate 40 }}</span>{{ end }}
+              <span class="cfp-status status-{{ .status }}">{{ index $statusLabels .status | default .status }}</span>
+            </p>
+            {{ with .submission }}<p class="cfp-link"><a href="{{ . }}">Submission page <span aria-hidden="true">↗</span></a></p>{{ end }}
+            {{ with .details }}<p>{{ . | truncate 240 }}</p>{{ end }}
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+{{ if gt (len $past) 0 }}
+  <section class="cfp-group">
+    <details class="cfp-past">
+      <summary class="cfp-past-summary">Past / closed ({{ len $past }})</summary>
+      <div class="pf-v6-l-stack cfp-past-list">
+        {{ range sort $past "sort_past" "desc" }}
+          <article class="pf-v6-c-card pf-m-compact entry-card cfp-card">
+            <div class="pf-v6-c-card__title"><h3><a href="{{ .url }}">{{ .title }}</a></h3></div>
+            <div class="pf-v6-c-card__body">
+              <p class="cfp-meta">
+                {{ if ne .deadline "9999-12-31" }}<span class="cfp-deadline">Closed {{ .deadline }}</span>{{ else }}<span class="cfp-deadline">Deadline not set</span>{{ end }}
+                {{ with .eventdate }}<span>Event {{ . | truncate 40 }}</span>{{ end }}
+                <span class="cfp-status status-{{ .status }}">{{ index $statusLabels .status | default .status }}</span>
+                {{ if eq .state "closed" }}<span class="cfp-closed">closed</span>{{ end }}
+              </p>
+              {{ with .submission }}<p class="cfp-link"><a href="{{ . }}">Submission page <span aria-hidden="true">↗</span></a></p>{{ end }}
+              {{ with .details }}<p>{{ . | truncate 240 }}</p>{{ end }}
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </details>
+  </section>
+{{ end }}
+
+<section class="cfp-explainer">
+  <h2>About this tracker</h2>
+  {{ .Content }}
+</section>
+
+<p class="back-link"><a href="{{ "/speaking/" | relURL }}"><span aria-hidden="true">←</span> Back to Speaking</a></p>
+{{ end }}

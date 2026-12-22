@@ -1,11 +1,67 @@
 {{ define "main" }}
-<div class="page-banner post-banner">
-  <span class="banner-kicker">{{ replace .Section "-" " " | title }}</span>
+{{ $s := .Site.Data.site }}
+{{ $isBlog := eq .Section "blog" }}
+<div class="page-banner">
+  <span class="banner-kicker">{{ if $isBlog }}Blog{{ else }}{{ replace .Section "-" " " | title }}{{ end }}</span>
   <h1>{{ .Title }}</h1>
-  {{ with .Date }}<p class="post-date">{{ .Format "January 2, 2006" }}</p>{{ end }}
+  {{ if or .Date $isBlog }}
+    <p class="post-date">
+      {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time>{{ end -}}
+      {{- if and .Date $isBlog }} · {{ end -}}
+      {{- if $isBlog }}{{ .ReadingTime }} min read{{ end -}}
+    </p>
+  {{ end }}
 </div>
+
+{{ if $isBlog }}
+  {{ with .GetTerms "blog/categories" }}
+    <div class="chip-row post-categories" aria-label="Categories">
+      {{ range . }}
+        <a class="cat-chip" href="{{ .RelPermalink | relURL }}">{{ .LinkTitle }}</a>
+      {{ end }}
+    </div>
+  {{ end }}
+{{ end }}
+
 <article class="pf-v6-c-content article">
   {{ .Content }}
-  <p class="back-link"><a href="{{ .Parent.RelPermalink | relURL }}">← Back to {{ .Parent.Title }}</a></p>
 </article>
+
+{{ if $isBlog }}
+  {{ $posts := (where site.RegularPages "Section" "blog").ByDate }}
+  {{ $prev := false }}
+  {{ $next := false }}
+  {{ $found := false }}
+  {{ range $posts }}
+    {{ if $found }}
+      {{ if not $next }}{{ $next = . }}{{ end }}
+    {{ else if eq .Permalink $.Permalink }}
+      {{ $found = true }}
+    {{ else }}
+      {{ $prev = . }}
+    {{ end }}
+  {{ end }}
+  {{ if or $prev $next }}
+    <nav class="post-nav" aria-label="Post navigation">
+      {{ with $prev }}
+        <a class="post-nav-link post-nav-prev" href="{{ .RelPermalink | relURL }}">
+          <span class="post-nav-label"><span aria-hidden="true">←</span> Older</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+      {{ with $next }}
+        <a class="post-nav-link post-nav-next" href="{{ .RelPermalink | relURL }}">
+          <span class="post-nav-label">Newer <span aria-hidden="true">→</span></span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </nav>
+  {{ end }}
+  <p class="back-link"><a href="{{ "/blog/" | relURL }}"><span aria-hidden="true">←</span> Back to Blog</a></p>
+  <p class="footer-note">Subscribe via <a href="{{ "/blog/index.xml" | relURL }}">RSS</a>, <a href="{{ "/speaking/" | relURL }}">invite me to speak</a>, or <a href="mailto:{{ $s.email }}">email me</a>.</p>
+{{ else }}
+  {{ with .Parent }}
+    <p class="back-link"><a href="{{ .RelPermalink | relURL }}"><span aria-hidden="true">←</span> Back to {{ .Title }}</a></p>
+  {{ end }}
+{{ end }}
 {{ end }}

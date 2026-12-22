@@ -1,0 +1,170 @@
+{{- $s := .Site.Data.site -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $title := .Title -}}
+{{- if .IsHome -}}
+  {{- $title = printf "%s — %s" .Site.Title ($s.short_descriptor | default "OpenShift & AI Consultant, Speaker & Engineer") -}}
+{{- else if $is404 -}}
+  {{- $title = printf "Page not found · %s" .Site.Title -}}
+{{- else -}}
+  {{- $title = printf "%s · %s" .Title .Site.Title -}}
+{{- end -}}
+{{- $desc := .Site.Params.description -}}
+{{- with .Description -}}
+  {{- $desc = . -}}
+{{- else -}}
+  {{- with .Summary -}}
+    {{- $desc = . | plainify | truncate 160 -}}
+  {{- end -}}
+{{- end -}}
+{{- $ogImage := "" -}}
+{{- with .Params.image -}}
+  {{- $imgRes := $.Resources.GetMatch . -}}
+  {{- if $imgRes -}}
+    {{- $ogImage = $imgRes.Permalink -}}
+  {{- else -}}
+    {{- $ogImage = . | absURL -}}
+  {{- end -}}
+{{- else -}}
+  {{- with $s.headshot -}}
+    {{- $ogImage = . | absURL -}}
+  {{- end -}}
+{{- end -}}
+{{- $isPost := and .IsPage (eq .Section "blog") -}}
+{{- $isTalk := and .IsPage (eq .Section "speaking") -}}
+{{- $isProject := and .IsPage (eq .Section "current-work") -}}
+<title>{{ $title }}</title>
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- end }}
+<meta name="description" content="{{ $desc }}">
+{{- if not $is404 }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} Blog RSS" href="{{ "/blog/index.xml" | absURL }}">
+{{- if not $is404 }}
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $ogImage }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+<meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- with $ogImage }}
+<meta name="twitter:image" content="{{ . }}">
+{{- end }}
+{{- end }}
+{{- if .IsHome }}
+{{- $websiteLD := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Site.BaseURL "description" $desc -}}
+{{- $personLD := dict "@context" "https://schema.org" "@type" "Person" "name" $s.author "alternateName" $s.handle "url" .Site.BaseURL "jobTitle" ($s.job_title | default "OpenShift & AI Consultant") "worksFor" (dict "@type" "Organization" "name" ($s.employer | default "Red Hat")) "sameAs" (slice $s.github $s.linkedin $s.sessionize) -}}
+{{- with $s.headshot -}}
+  {{- $personLD = merge $personLD (dict "image" (. | absURL)) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $websiteLD | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ $personLD | jsonify | safeJS }}</script>
+{{- else if $isPost }}
+{{- $postLD := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $desc "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "url" .Permalink "author" (dict "@type" "Person" "name" $s.author "url" .Site.BaseURL) -}}
+{{- if $ogImage }}
+  {{- $postLD = merge $postLD (dict "image" $ogImage) -}}
+{{- end }}
+<script type="application/ld+json">{{ $postLD | jsonify | safeJS }}</script>
+{{- else if $isTalk }}
+{{- $talkLD := dict "@context" "https://schema.org" "@type" "CreativeWork" "name" .Title "headline" .Title "description" $desc "url" .Permalink "author" (dict "@type" "Person" "name" $s.author "url" .Site.BaseURL "jobTitle" ($s.job_title | default "OpenShift & AI Consultant") "worksFor" (dict "@type" "Organization" "name" ($s.employer | default "Red Hat"))) -}}
+{{- if not .Date.IsZero }}
+  {{- $talkLD = merge $talkLD (dict "datePublished" (.Date.Format "2006-01-02")) -}}
+{{- end }}
+{{- with .Params.area }}
+  {{- $talkLD = merge $talkLD (dict "about" .) -}}
+{{- end }}
+{{- with .Params.audience }}
+  {{- $talkLD = merge $talkLD (dict "audience" (dict "@type" "Audience" "audienceType" .)) -}}
+{{- end }}
+{{- with .Params.co_presenters }}
+  {{- $contribs := slice -}}
+  {{- range . -}}
+    {{- if reflect.IsMap . -}}
+      {{- $p := dict "@type" "Person" "name" (.name | default "") -}}
+      {{- with .url }}{{ $p = merge $p (dict "url" .) }}{{ end -}}
+      {{- with .role -}}
+        {{- $parts := split . " at " -}}
+        {{- if eq (len $parts) 2 -}}
+          {{- $p = merge $p (dict "jobTitle" (trim (index $parts 0) " ") "worksFor" (dict "@type" "Organization" "name" (trim (index $parts 1) " "))) -}}
+        {{- else -}}
+          {{- $p = merge $p (dict "jobTitle" .) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $contribs = $contribs | append $p -}}
+    {{- else -}}
+      {{- $contribs = $contribs | append (dict "@type" "Person" "name" (printf "%v" .)) -}}
+    {{- end -}}
+  {{- end }}
+  {{- if gt (len $contribs) 0 }}
+    {{- $talkLD = merge $talkLD (dict "contributor" $contribs) -}}
+  {{- end }}
+{{- end }}
+{{- if $ogImage }}
+  {{- $talkLD = merge $talkLD (dict "image" $ogImage) -}}
+{{- end }}
+{{- $durMin := .Params.duration_min -}}
+{{- $durMax := .Params.duration_max -}}
+{{- if and $durMin (or (not $durMax) (eq (int $durMin) (int $durMax))) -}}
+  {{- $talkLD = merge $talkLD (dict "timeRequired" (printf "PT%dM" (int $durMin))) -}}
+{{- else if and $durMax (not $durMin) -}}
+  {{- $talkLD = merge $talkLD (dict "timeRequired" (printf "PT%dM" (int $durMax))) -}}
+{{- end -}}
+{{- $related := partial "resolve-talk-related.html" (dict "page" . "warn" false) -}}
+{{- if gt (len $related) 0 -}}
+  {{- $relItems := slice -}}
+  {{- range $related -}}
+    {{- $obj := dict "@type" .schema_type "name" .title -}}
+    {{- with .full_url }}{{ $obj = merge $obj (dict "url" .) }}{{ end -}}
+    {{- with .description }}{{ $obj = merge $obj (dict "description" .) }}{{ end -}}
+    {{- $relItems = $relItems | append $obj -}}
+  {{- end -}}
+  {{- $talkLD = merge $talkLD (dict "isRelatedTo" $relItems) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $talkLD | jsonify | safeJS }}</script>
+{{- $today := now.Format "2006-01-02" -}}
+{{- $talkTitle := .Title -}}
+{{- $talkPermalink := .Permalink -}}
+{{- range (default (slice) .Params.events) -}}
+  {{- if ne .placeholder true -}}
+    {{- $nd := partial "normalize-event-date.html" .date -}}
+    {{- if and (ge $nd.sort $today) (gt (len (findRE `^\d{4}-\d{2}(-\d{2})?$` $nd.iso)) 0) -}}
+      {{- $evLD := dict "@context" "https://schema.org" "@type" "Event" "name" (.name | default "") "startDate" $nd.iso "performer" (dict "@type" "Person" "name" $s.author "url" $.Site.BaseURL) "workPerformed" (dict "@type" "CreativeWork" "name" $talkTitle "url" $talkPermalink) -}}
+      {{- with .location -}}
+        {{- $evLD = merge $evLD (dict "location" (dict "@type" "Place" "name" .)) -}}
+      {{- end -}}
+      {{- with .url -}}
+        {{- $evLD = merge $evLD (dict "url" .) -}}
+      {{- end -}}
+<script type="application/ld+json">{{ $evLD | jsonify | safeJS }}</script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- else if $isProject }}
+{{- $projLD := dict "@context" "https://schema.org" "@type" "SoftwareSourceCode" "name" .Title "description" $desc "url" .Permalink "author" (dict "@type" "Person" "name" $s.author "url" .Site.BaseURL) -}}
+{{- with .Params.repo -}}
+  {{- $projLD = merge $projLD (dict "codeRepository" .) -}}
+{{- end -}}
+{{- with .Params.language -}}
+  {{- $projLD = merge $projLD (dict "programmingLanguage" .) -}}
+{{- end -}}
+{{- with .Params.license -}}
+  {{- $lic := . -}}
+  {{- if eq (upper .) "MIT" -}}
+    {{- $lic = "https://opensource.org/licenses/MIT" -}}
+  {{- end -}}
+  {{- $projLD = merge $projLD (dict "license" $lic) -}}
+{{- end -}}
+{{- if $ogImage -}}
+  {{- $projLD = merge $projLD (dict "image" $ogImage) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $projLD | jsonify | safeJS }}</script>
+{{- end }}

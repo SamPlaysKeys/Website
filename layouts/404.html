@@ -1,0 +1,60 @@
+{{ define "main" }}
+<section class="not-found" aria-labelledby="not-found-heading">
+  <div class="not-found-grid">
+    <div class="not-found-copy">
+      <div class="page-banner not-found-banner">
+        <span class="banner-kicker">Error 404</span>
+        <h1 id="not-found-heading">That page wandered off the track.</h1>
+        <p>Looks like this route doesn’t exist (or moved somewhere safer). Our self-appointed maintenance crew is on the case.</p>
+        <div class="banner-actions">
+          <a class="pf-v6-c-button pf-m-primary" href="{{ "/" | relURL }}">Go Home</a>
+          <a class="pf-v6-c-button pf-m-secondary" href="{{ "/blog/" | relURL }}">Read the Blog</a>
+          <a class="pf-v6-c-button pf-m-secondary" href="{{ "/speaking/" | relURL }}">Speaking</a>
+        </div>
+      </div>
+
+      <div class="uma-bubble pf-v6-c-card" role="note">
+        <p class="uma-bubble-text">“Don’t worry, Trainer! I almost fixed it! …I think I made it worse.”</p>
+        <p id="uma-extra-line" class="uma-extra-line" aria-live="polite" hidden>Gold Ship pulled a lever. Nothing happened. Probably fine.</p>
+      </div>
+    </div>
+
+    <div class="uma-stage">
+      {{/* TODO: Add artist/source credit for GoldShip404.png if applicable. */}}
+      {{ with resources.Get "img/GoldShip404.png" }}
+        {{ $w600 := .Resize "600x webp q84" }}
+        {{ $w900 := .Resize "900x webp q85" }}
+        {{ $w1200 := .Resize "1200x webp q86" }}
+        {{ $fallback := .Resize "900x png" }}
+        <div class="uma-art-wrap">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="{{ $w600.RelPermalink }} 600w, {{ $w900.RelPermalink }} 900w, {{ $w1200.RelPermalink }} 1200w"
+              sizes="(max-width: 400px) 92vw, (max-width: 900px) 22rem, 30rem">
+            <img
+              class="uma-art"
+              src="{{ $fallback.RelPermalink }}"
+              width="{{ $fallback.Width }}"
+              height="{{ $fallback.Height }}"
+              alt="Gold Ship, an Umamusume character with long silver hair and horse ears in a red uniform and white boots, stands on a stepladder with a hanging red toolbox and reaches a wrench up to a crooked orange 404 sign while sparks fly and a nut pops off the corner. UmaMusume is the property of Cygames, inc."
+              loading="eager"
+              decoding="async">
+          </picture>
+          <button
+            type="button"
+            class="uma-wrench-hotspot"
+            aria-label="Hand Gold Ship a wrench"
+            aria-expanded="false"
+            aria-controls="uma-extra-line"
+            title="Poke the wrench">
+          </button>
+        </div>
+      {{ end }}
+      <p class="uma-touch-hint">Psst… try poking the wrench.</p>
+    </div>
+  </div>
+</section>
+
+<script src="{{ "js/not-found.js" | relURL }}" defer></script>
+{{ end }}

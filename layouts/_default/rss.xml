@@ -1,0 +1,42 @@
+{{- $pages := .RegularPagesRecursive.ByDate.Reverse -}}
+{{- $limit := .Site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 -}}
+  {{- $pages = $pages | first $limit -}}
+{{- end -}}
+{{- $feedTitle := .Site.Title -}}
+{{- if ne .Title .Site.Title -}}
+  {{- $feedTitle = printf "%s · %s" .Title .Site.Title -}}
+{{- end -}}
+{{- $feedDesc := .Description | default .Site.Params.description -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $feedTitle | htmlUnescape | transform.XMLEscape | safeHTML }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ $feedDesc | htmlUnescape | transform.XMLEscape | safeHTML }}</description>
+    <language>{{ site.Language.LanguageCode }}</language>
+    {{- with .Site.Data.site.email }}
+    <managingEditor>{{ printf "%s (%s)" . $.Site.Data.site.author | htmlUnescape | transform.XMLEscape | safeHTML }}</managingEditor>
+    <webMaster>{{ printf "%s (%s)" . $.Site.Data.site.author | htmlUnescape | transform.XMLEscape | safeHTML }}</webMaster>
+    {{- end }}
+    {{- if gt (len $pages) 0 }}
+    <lastBuildDate>{{ (index $pages 0).Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- else if not .Date.IsZero }}
+    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType.Type | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    {{- $itemDesc := .Summary | plainify -}}
+    {{- with .Description }}{{- $itemDesc = . -}}{{- end }}
+    <item>
+      <title>{{ .Title | htmlUnescape | transform.XMLEscape | safeHTML }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ $itemDesc | htmlUnescape | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

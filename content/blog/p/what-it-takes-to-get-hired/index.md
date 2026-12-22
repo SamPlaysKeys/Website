@@ -1,6 +1,7 @@
 ---
 title: "What it takes to get hired"
 date: 2025-01-19
+description: "Why traditional algorithmic tech interviews fail to measure real engineering ability, how ADHD complicates the performance, and what candidates and hiring teams can do."
 draft: false
 "blog/categories":
     - Career

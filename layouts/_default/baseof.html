@@ -1,31 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ site.Language.LanguageCode }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b1220">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070c16">
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+  {{ partial "head/seo.html" . }}
   <link rel="stylesheet" href="{{ "css/patternfly.css" | relURL }}">
   <link rel="stylesheet" href="{{ "css/patternfly-addons.css" | relURL }}">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
   <script>
     (function () {
-      var choice = localStorage.getItem("theme");
-      var dark = choice === "dark" || (!choice && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var choice = null;
+      try {
+        choice = localStorage.getItem("theme");
+      } catch (e) {
+        choice = null;
+      }
+      var dark = choice === "dark" || (!choice && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
       if (dark) document.documentElement.classList.add("pf-v6-theme-dark");
     })();
   </script>
 </head>
 <body>
+  <a class="pf-v6-c-skip-to-content pf-v6-c-button pf-m-primary" href="#main">Skip to content</a>
   <div class="site-shell">
     {{ partial "header.html" . }}
     {{ partial "sidebar.html" . }}
-    <button class="sidebar-scrim" type="button" aria-label="Close navigation"></button>
-    <main class="shell-main" id="main" tabindex="-1">
-      <div class="main-inner">
-        {{ block "main" . }}{{ end }}
-      </div>
-    </main>
+    <button class="sidebar-scrim" type="button" tabindex="-1" aria-hidden="true" aria-label="Close navigation"></button>
+    <div class="shell-content">
+      <main class="shell-main" id="main" tabindex="-1">
+        <div class="main-inner">
+          {{ block "main" . }}{{ end }}
+        </div>
+      </main>
+      {{ partial "footer.html" . }}
+    </div>
   </div>
   <script src="{{ "js/theme.js" | relURL }}"></script>
 </body>

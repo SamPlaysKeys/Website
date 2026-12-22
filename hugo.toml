@@ -3,18 +3,18 @@ languageCode = "en-us"
 title = "SamPlaysKeys"
 enableGitInfo = true
 enableRobotsTXT = true
-relativeURLs = true
 
 [taxonomies]
   blog_category = "blog/categories"
-  blog_tag = "blog/tags"
 
 [outputs]
-  home = ["HTML", "RSS"]
-  section = ["HTML", "RSS"]
+  home = ["HTML"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
 
 [params]
-  description = "SamPlaysKeys — consultant, speaker, and builder."
+  description = "SamPlaysKeys — OpenShift & AI Consultant at Red Hat, speaker, and builder."
   accent = "#e8621a"
 
 [markup.goldmark.renderer]

@@ -1,0 +1,38 @@
+{{- $raw := . -}}
+{{- $str := "" -}}
+{{- if $raw -}}
+  {{- if eq (printf "%T" $raw) "time.Time" -}}
+    {{- $str = $raw.Format "2006-01-02" -}}
+  {{- else -}}
+    {{- $str = trim (printf "%v" $raw) " " -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sort := "0000-00-00" -}}
+{{- $display := $str -}}
+{{- $iso := "" -}}
+
+{{- if gt (len (findRE `^\d{4}-\d{2}-\d{2}$` $str)) 0 -}}
+  {{- $sort = $str -}}
+  {{- $iso = $str -}}
+  {{- with try (time.AsTime $str) -}}
+    {{- if not .Err -}}
+      {{- $display = .Value.Format "January 2, 2006" -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if gt (len (findRE `^\d{4}-\d{2}$` $str)) 0 -}}
+  {{- $normalized := printf "%s-01" $str -}}
+  {{- $sort = $normalized -}}
+  {{- $iso = $str -}}
+  {{- with try (time.AsTime $normalized) -}}
+    {{- if not .Err -}}
+      {{- $display = .Value.Format "January 2006" -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if gt (len (findRE `^\d{4}$` $str)) 0 -}}
+  {{- $sort = printf "%s-01-01" $str -}}
+  {{- $display = $str -}}
+  {{- $iso = $str -}}
+{{- end -}}
+
+{{- return (dict "sort" $sort "display" $display "iso" $iso "raw" $str) -}}

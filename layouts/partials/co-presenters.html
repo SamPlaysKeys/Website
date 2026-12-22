@@ -1,0 +1,27 @@
+{{- $items := .items -}}
+{{- $link := .link | default false -}}
+{{- $parts := slice -}}
+{{- range $items -}}
+  {{- if reflect.IsMap . -}}
+    {{- $name := .name | default "" -}}
+    {{- $url := .url | default "" -}}
+    {{- $role := .role | default "" -}}
+    {{- if $link -}}
+      {{- $nameHtml := $name | htmlEscape -}}
+      {{- if $url -}}
+        {{- $isExt := and (or (hasPrefix $url "http://") (hasPrefix $url "https://")) (not (hasPrefix $url site.BaseURL)) -}}
+        {{- $nameHtml = printf `<a href="%s"%s>%s%s</a>` ($url | htmlEscape) (cond $isExt ` rel="noopener"` "") ($name | htmlEscape) (cond $isExt ` <span aria-hidden="true">↗</span>` "") -}}
+      {{- end -}}
+      {{- if $role -}}
+        {{- $parts = $parts | append (printf `%s <span class="talk-banner-co-role">(%s)</span>` $nameHtml ($role | htmlEscape)) -}}
+      {{- else -}}
+        {{- $parts = $parts | append $nameHtml -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $parts = $parts | append ($name | htmlEscape) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $parts = $parts | append (printf "%v" . | htmlEscape) -}}
+  {{- end -}}
+{{- end -}}
+{{- delimit $parts ", " | safeHTML -}}

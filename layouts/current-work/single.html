@@ -1,0 +1,161 @@
+{{ define "main" }}
+{{ $status := lower (default "active" .Params.status) }}
+{{ $homepage := .Params.homepage | default "" }}
+{{ $linkTypeLabels := dict "talk" "Talk" "post" "Blog post" "repo" "Repository" "website" "Website" "docs" "Docs" "other" "Related" }}
+{{ $linkIconMap := dict "talk" "slides" "post" "post" "repo" "repo" "website" "other" "docs" "article" "other" "other" }}
+{{ $linkChipClass := dict "talk" "slides" "post" "post" "repo" "repo" "website" "article" "docs" "article" "other" "other" }}
+
+<div class="page-banner">
+  <span class="banner-kicker">Project</span>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  {{ if or .Params.repo $homepage }}
+    <div class="banner-actions">
+      {{ with .Params.repo }}
+        <a class="pf-v6-c-button pf-m-primary" href="{{ . }}" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+      {{ end }}
+      {{ with $homepage }}
+        <a class="pf-v6-c-button pf-m-secondary" href="{{ . }}" rel="noopener">Plugin listing <span aria-hidden="true">↗</span></a>
+      {{ end }}
+    </div>
+  {{ end }}
+</div>
+
+<div class="talk-meta-chips" aria-label="Project details">
+  <span class="project-status-chip status-chip-{{ $status }}">
+    <span class="status-dot status-{{ $status }}" aria-hidden="true"></span>
+    <span>{{ $status | title }}</span>
+  </span>
+  {{ with .Params.status_note }}
+    <span class="project-note-chip">{{ . }}</span>
+  {{ end }}
+  {{ with .Params.language }}
+    <span class="cat-chip"><strong>Language:</strong> {{ . }}</span>
+  {{ end }}
+  {{ with .Params.license }}
+    <span class="cat-chip"><strong>License:</strong> {{ . }}</span>
+  {{ end }}
+</div>
+
+<div class="project-layout">
+  {{ with .Params.image }}
+    {{ with $.Resources.GetMatch . }}
+      {{ $hero1x := .Resize "960x webp q84" }}
+      {{ $hero2x := .Resize "1400x webp q86" }}
+      <figure class="project-hero">
+        <img
+          src="{{ $hero1x.RelPermalink }}"
+          srcset="{{ $hero1x.RelPermalink }} 960w, {{ $hero2x.RelPermalink }} 1400w"
+          sizes="(max-width: 900px) 100vw, 56rem"
+          width="{{ $hero1x.Width }}"
+          height="{{ $hero1x.Height }}"
+          alt="{{ $.Params.image_alt | default $.Title }}"
+          loading="eager"
+          decoding="async">
+        {{ with $.Params.image_caption }}
+          <figcaption class="project-hero-caption">{{ . | markdownify }}</figcaption>
+        {{ end }}
+      </figure>
+    {{ end }}
+  {{ end }}
+
+  {{ with .Params.upstream }}
+    <section class="project-section" aria-labelledby="project-upstream-heading">
+      <div class="pf-v6-c-card pf-m-compact project-upstream-card">
+        <div class="pf-v6-c-card__title">
+          <h2 id="project-upstream-heading">Upstream credit</h2>
+        </div>
+        <div class="pf-v6-c-card__body">
+          <p>
+            Forked from
+            {{ if .url }}
+              <a href="{{ .url }}" rel="noopener">{{ .name | default .url }} <span aria-hidden="true">↗</span></a>
+            {{ else }}
+              <strong>{{ .name }}</strong>
+            {{ end }}
+          </p>
+          {{ with .note }}<p class="project-upstream-note">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  <article class="pf-v6-c-content article">
+    {{ .Content }}
+  </article>
+
+  {{ with .Params.tags }}
+    <section class="project-section" aria-labelledby="project-tags-heading">
+      <h2 class="section-heading" id="project-tags-heading">Topics &amp; stack</h2>
+      <div class="chip-row">
+        {{ range . }}<span class="cat-chip">{{ . }}</span>{{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with .Params.links }}
+    <section class="project-section" aria-labelledby="project-links-heading">
+      <h2 class="section-heading" id="project-links-heading">Related links</h2>
+      <div class="related-grid">
+        {{ range . }}
+          {{ $ltype := lower (default "other" .type) }}
+          {{ $lurl := .url | default "" }}
+          {{ $isExt := and (or (hasPrefix $lurl "http://") (hasPrefix $lurl "https://")) (not (hasPrefix $lurl site.BaseURL)) }}
+          {{ $chipLabel := index $linkTypeLabels $ltype | default "Related" }}
+          {{ $iconType := index $linkIconMap $ltype | default "other" }}
+          {{ $chipClass := index $linkChipClass $ltype | default "other" }}
+          <article class="pf-v6-c-card pf-m-compact related-card{{ if $lurl }} entry-card{{ end }}">
+            <div class="related-card-top">
+              <span class="related-type-chip type-{{ $chipClass }}">
+                {{ partial "related-type-icon.html" $iconType }}
+                <span>{{ $chipLabel }}</span>
+              </span>
+            </div>
+            <div class="pf-v6-c-card__title">
+              <h3>
+                {{ if $lurl }}
+                  <a href="{{ if $isExt }}{{ $lurl }}{{ else }}{{ $lurl | relURL }}{{ end }}"{{ if $isExt }} rel="noopener"{{ end }}>{{ .title }}{{ if $isExt }} <span aria-hidden="true">↗</span>{{ end }}</a>
+                {{ else }}
+                  {{ .title }}
+                {{ end }}
+              </h3>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>
+
+{{ $projects := (where site.RegularPages "Section" "current-work").ByWeight }}
+{{ $prev := false }}
+{{ $next := false }}
+{{ $found := false }}
+{{ range $projects }}
+  {{ if $found }}
+    {{ if not $next }}{{ $next = . }}{{ end }}
+  {{ else if eq .Permalink $.Permalink }}
+    {{ $found = true }}
+  {{ else }}
+    {{ $prev = . }}
+  {{ end }}
+{{ end }}
+{{ if or $prev $next }}
+  <nav class="post-nav" aria-label="Project navigation">
+    {{ with $prev }}
+      <a class="post-nav-link post-nav-prev" href="{{ .RelPermalink | relURL }}">
+        <span class="post-nav-label"><span aria-hidden="true">←</span> Previous project</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+    {{ with $next }}
+      <a class="post-nav-link post-nav-next" href="{{ .RelPermalink | relURL }}">
+        <span class="post-nav-label">Next project <span aria-hidden="true">→</span></span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+  </nav>
+{{ end }}
+
+<p class="back-link"><a href="{{ "/current-work/" | relURL }}"><span aria-hidden="true">←</span> Back to Current Work</a></p>
+{{ end }}

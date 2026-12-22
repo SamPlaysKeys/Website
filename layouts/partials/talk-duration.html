@@ -1,0 +1,15 @@
+{{- $min := .Params.duration_min -}}
+{{- $max := .Params.duration_max -}}
+{{- $out := "" -}}
+{{- if and $min $max -}}
+  {{- if eq (int $min) (int $max) -}}
+    {{- $out = printf "%d min" (int $min) -}}
+  {{- else -}}
+    {{- $out = printf "%d–%d min" (int $min) (int $max) -}}
+  {{- end -}}
+{{- else if $min -}}
+  {{- $out = printf "%d min" (int $min) -}}
+{{- else if $max -}}
+  {{- $out = printf "%d min" (int $max) -}}
+{{- end -}}
+{{- return $out -}}

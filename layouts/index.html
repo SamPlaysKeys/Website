@@ -1,18 +1,90 @@
 {{ define "main" }}
+{{ $s := .Site.Data.site }}
 <div class="page-banner">
-  <span class="banner-kicker">Overview</span>
+  <span class="banner-kicker">Home</span>
   <h1>Hi, I’m Sam.</h1>
-  <p>Consultant, speaker, engineer, and a firm believer that good tools should make the boring parts easy. Everything here is built in the open, always.</p>
+  <p>{{ $s.tagline }}</p>
+  <div class="banner-actions">
+    <a class="pf-v6-c-button pf-m-primary" href="{{ "/blog/" | relURL }}">Read the blog</a>
+    <a class="pf-v6-c-button pf-m-secondary" href="{{ "/speaking/" | relURL }}">Speaking</a>
+    <a class="pf-v6-c-button pf-m-secondary" href="mailto:{{ $s.email }}">Email</a>
+  </div>
 </div>
-<div class="card-grid">
-  {{ range (slice "current-work" "speaking" "blog" "cfp") }}
-    {{ with $.Site.GetPage (printf "/%s" .) }}
-      <article class="pf-v6-c-card">
-        <div class="pf-v6-c-card__title"><h2><a href="{{ .RelPermalink | relURL }}">{{ .Title }}</a></h2></div>
-        <div class="pf-v6-c-card__body">{{ .Summary | plainify | truncate 160 }}</div>
-        <div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link" href="{{ .RelPermalink | relURL }}">Open →</a></div>
-      </article>
+
+{{ with .Content }}
+  <div class="pf-v6-c-content home-intro">
+    {{ . }}
+  </div>
+{{ end }}
+
+{{ $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+{{ with first 3 $posts }}
+  <section class="home-section">
+    <div class="home-section-head">
+      <h2 class="section-heading">Latest posts</h2>
+      <a class="home-section-more" href="{{ "/blog/" | relURL }}">All posts <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="card-grid entry-grid">
+      {{ range . }}
+        {{ partial "entry-card.html" (dict "page" . "heading" "h3") }}
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+{{ $areaLabels := dict "security" "Security" "development" "Development" "infrastructure" "Infrastructure" "ai" "AI" }}
+{{ $today := now.Format "2006-01-02" }}
+{{ $talks := (where site.RegularPages "Section" "speaking").ByWeight }}
+{{ with $talks }}
+  {{ $featured := index . 0 }}
+  {{ $nextEvent := false }}
+  {{ $bestDate := "9999-12-31" }}
+  {{ range $t := $talks }}
+    {{ range (default (slice) $t.Params.events) }}
+      {{ if ne .placeholder true }}
+        {{ $nd := partial "normalize-event-date.html" .date }}
+        {{ if and (ge $nd.sort $today) (lt $nd.sort $bestDate) }}
+          {{ $bestDate = $nd.sort }}
+          {{ $featured = $t }}
+          {{ $nextEvent = dict "name" (.name | default "") "display_date" (.display_date | default $nd.display) "location" (.location | default "") }}
+        {{ end }}
+      {{ end }}
     {{ end }}
   {{ end }}
-</div>
+  <section class="home-section">
+    <div class="home-section-head">
+      <h2 class="section-heading">{{ if $nextEvent }}Next talk{{ else }}Speaking{{ end }}</h2>
+      <a class="home-section-more" href="{{ "/speaking/" | relURL }}">All talks &amp; invite <span aria-hidden="true">→</span></a>
+    </div>
+    <article class="pf-v6-c-card talk-card talk-card--linked">
+      <div class="talk-card-badges">
+        {{ with $featured.Params.area }}<span class="talk-area area-{{ . | lower }}">{{ index $areaLabels (lower .) | default (. | title) }}</span>{{ end }}
+        {{ with $nextEvent }}
+          <span class="cfp-status status-submitted">Upcoming · {{ .name }}{{ with .display_date }} ({{ . }}){{ end }}</span>
+        {{ end }}
+      </div>
+      <div class="pf-v6-c-card__title">
+        <h3><a href="{{ $featured.RelPermalink | relURL }}">{{ $featured.Title }}</a></h3>
+      </div>
+      <div class="pf-v6-c-card__body">{{ $featured.Description | default ($featured.Summary | plainify) }}</div>
+      <div class="pf-v6-c-card__footer talk-card-meta">
+        {{ with (partial "talk-duration.html" $featured) }}<span>{{ . }}</span>{{ end }}
+        {{ with $featured.Params.level }}<span>{{ . }}</span>{{ end }}
+        <span class="talk-card-cta">Talk details <span aria-hidden="true">→</span></span>
+      </div>
+    </article>
+  </section>
+{{ end }}
+
+<section class="home-section">
+  <h2 class="section-heading">Sections</h2>
+  <div class="card-grid entry-grid">
+    {{ range (slice "current-work" "blog" "speaking") }}
+      {{/* GetPage still returns draft pages (e.g. current-work) with an empty RelPermalink; skip them unless built. */}}
+      {{ with site.GetPage (printf "/%s" .) }}{{ if .RelPermalink }}
+        {{ partial "entry-card.html" (dict "page" . "heading" "h3") }}
+      {{ end }}{{ end }}
+    {{ end }}
+  </div>
+</section>
 {{ end }}

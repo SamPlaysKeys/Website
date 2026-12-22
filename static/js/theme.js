@@ -1,10 +1,52 @@
 (function () {
+  var root = document.documentElement;
   var button = document.querySelector('.theme-toggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function getStoredTheme() {
+    try {
+      return localStorage.getItem('theme');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setStoredTheme(value) {
+    try {
+      localStorage.setItem('theme', value);
+    } catch (e) {
+      // Ignore storage failures (private browsing / disabled storage).
+    }
+  }
+
+  function syncThemeButton() {
+    if (button) {
+      button.setAttribute('aria-pressed', String(root.classList.contains('pf-v6-theme-dark')));
+    }
+  }
+
+  syncThemeButton();
+
   if (button) {
     button.addEventListener('click', function () {
-      var dark = document.documentElement.classList.toggle('pf-v6-theme-dark');
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      var dark = root.classList.toggle('pf-v6-theme-dark');
+      setStoredTheme(dark ? 'dark' : 'light');
+      syncThemeButton();
     });
+  }
+
+  if (mq) {
+    var onSchemeChange = function (e) {
+      if (!getStoredTheme()) {
+        root.classList.toggle('pf-v6-theme-dark', e.matches);
+        syncThemeButton();
+      }
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener('change', onSchemeChange);
+    } else if (mq.addListener) {
+      mq.addListener(onSchemeChange);
+    }
   }
 
   var shell = document.querySelector('.site-shell');
@@ -17,15 +59,22 @@
   }
   if (navToggle) navToggle.addEventListener('click', function () { setNav(!shell.classList.contains('nav-open')); });
   if (scrim) scrim.addEventListener('click', function () { setNav(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && shell && shell.classList.contains('nav-open')) {
+      setNav(false);
+      if (navToggle) navToggle.focus();
+    }
+  });
   document.querySelectorAll('.shell-nav a').forEach(function (a) {
     a.addEventListener('click', function () { setNav(false); });
   });
 
   // Keep the active category/project visible in the left panel.
   var nav = document.querySelector('.shell-nav');
+  var navScroll = (nav && nav.querySelector('.nav-scroll')) || nav;
   var activeSub = nav && nav.querySelector('.nav-sub .is-active');
-  if (nav && activeSub) {
-    nav.scrollTop = Math.max(0, activeSub.offsetTop - nav.clientHeight / 2);
+  if (navScroll && activeSub) {
+    navScroll.scrollTop = Math.max(0, activeSub.offsetTop - navScroll.clientHeight / 2);
   }
 
   // Speaking page: keep the sidebar anchor lit for the section in view.
@@ -43,7 +92,7 @@
         t.link.classList.toggle('is-active', active);
         if (active) {
           t.link.setAttribute('aria-current', 'location');
-          if (nav) nav.scrollTop = Math.max(0, t.link.offsetTop - nav.clientHeight / 2);
+          if (navScroll) navScroll.scrollTop = Math.max(0, t.link.offsetTop - navScroll.clientHeight / 2);
         } else {
           t.link.removeAttribute('aria-current');
         }

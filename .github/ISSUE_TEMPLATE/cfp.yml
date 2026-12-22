@@ -1,5 +1,7 @@
+# Note: Only issues authored by SamPlaysKeys (`creator=SamPlaysKeys`) with the `cfp` label
+# are fetched and published by the Hugo build at layouts/speaking/cfp.html.
 name: CFP opportunity
-description: Add a Call For Papers / Call For Presentations to the tracker at samplayskeys.com/cfp
+description: Add a Call For Papers / Call For Presentations to the tracker at samplayskeys.com/speaking/cfp/
 title: "CFP: "
 labels: ["cfp"]
 body:

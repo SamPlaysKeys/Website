@@ -1,6 +1,7 @@
 ---
 title: "Unfiltered thoughts from an ADHD Engineer"
 date: 2025-03-09
+description: "An honest look at working in tech with ADHD—dopamine dysregulation, hyperfocus, executive dysfunction, and why cognitive diversity matters."
 draft: false
 "blog/categories":
     - ADHD
