@@ -19,8 +19,9 @@ PatternFly CSS is committed under `static/css/` (copied from `@patternfly/patter
 | --- | --- |
 | `content/` | The writing: `content/_index.md` (homepage), `content/current-work/_index.md` and `content/current-work/<slug>/index.md` (projects), `content/blog/p/<slug>/index.md` (posts), `content/blog/wip/` (drafts), `content/speaking/_index.md` (speaker bio & topics), `content/speaking/talks/<slug>/index.md` (talk pages), `content/speaking/photos/` (stage photos), `content/speaking/cfp/_index.md` (Open CFPs page). |
 | `data/` | Structured lists read by templates: `data/site.yml` (author, contact, social links, tagline, speaking banner), `data/projects.yml` (Current Work sidebar), `data/events.yml` (Speaking appearances timeline), `data/speaking_photos.yml` (Speaking gallery metadata). |
+| `assets/` | Processed site-wide media (`assets/img/GoldShip404.png` for the 404 page, `assets/img/sam-icon.png` for the header brand mark). |
 | `layouts/` | HTML templates — presentation, not copy. |
-| `static/` | CSS, JS, and icons. |
+| `static/` | CSS, JS, and icons (including the cropped head-and-shoulders favicon / touch-icon set in `static/`). |
 
 Two gotchas:
 

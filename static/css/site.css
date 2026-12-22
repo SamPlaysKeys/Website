@@ -15,6 +15,8 @@
   --header-link: #cbd5e1;
   --header-btn-color: #e2e8f0;
   --header-border: rgba(255, 255, 255, 0.08);
+  --brand-mark-bg: #eef4ff;
+  --brand-mark-border: rgba(255, 255, 255, 0.18);
   --sidebar-bg: #111b2d;
   --sidebar-active: #1d2d4a;
   --sidebar-border: rgba(255, 255, 255, 0.06);
@@ -116,6 +118,7 @@ html.pf-v6-theme-dark {
   --on-accent: #1f1f1f;
 
   --header-bg: #070c16;
+  --brand-mark-bg: #e2e8f0;
   --sidebar-bg: #0d1421;
   --sidebar-active: #1b2a42;
   --banner-a: #1e3a8a;
@@ -260,21 +263,35 @@ body { background: var(--page-bg); color: var(--text); }
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  min-height: 2.25rem;
   color: var(--banner-text);
   text-decoration: none;
   font-weight: 700;
 }
 
 .shell-brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.45rem;
-  background: linear-gradient(135deg, var(--accent), var(--accent-pink));
-  color: var(--on-accent);
-  font-size: 0.7rem;
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.125rem;
+  border-radius: 0.5rem;
+  background: var(--brand-mark-bg);
+  border: 1px solid var(--brand-mark-border);
+  overflow: hidden;
+}
+
+.shell-brand-mark picture,
+.shell-brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shell-brand-mark img {
+  object-fit: contain;
 }
 
 .shell-brand-name { font-size: 1rem; white-space: nowrap; }

@@ -1,8 +1,24 @@
 {{ $s := .Site.Data.site }}
 <header class="shell-header">
   <button class="nav-toggle pf-v6-c-button pf-m-plain" type="button" aria-label="Toggle navigation" aria-controls="shell-nav" aria-expanded="false">☰</button>
-  <a class="shell-brand" href="{{ "/" | relURL }}">
-    <span class="shell-brand-mark" aria-hidden="true">SPK</span>
+  <a class="shell-brand" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }}">
+    {{ with resources.Get "img/sam-icon.png" }}
+      {{ $icon1x := .Resize "72x webp q90" }}
+      {{ $icon2x := .Resize "144x webp q90" }}
+      {{ $fallback := .Resize "144x png" }}
+      <span class="shell-brand-mark" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="{{ $icon1x.RelPermalink }} 1x, {{ $icon2x.RelPermalink }} 2x">
+          <img
+            src="{{ $fallback.RelPermalink }}"
+            width="{{ $icon1x.Width }}"
+            height="{{ $icon1x.Height }}"
+            alt=""
+            loading="eager"
+            decoding="async">
+        </picture>
+      </span>
+    {{ end }}
     <span class="shell-brand-name">{{ .Site.Title }}</span>
   </a>
   <div class="shell-header-spacer"></div>
