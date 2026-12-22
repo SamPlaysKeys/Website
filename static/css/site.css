@@ -95,6 +95,7 @@
   --project-fallback-a: rgba(18, 48, 107, 0.12);
   --project-fallback-b: rgba(14, 116, 144, 0.18);
   --project-fallback-fg: #12306b;
+  --project-svg-bg: var(--header-bg);
 
   /* 404 Gold Ship artwork frame & hotspot tokens */
   --uma-frame-radius: var(--pf-t--global--border--radius--medium);
@@ -842,6 +843,12 @@ button.cat-chip { cursor: pointer; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.project-card-media--contain {
+  background: var(--project-svg-bg);
+}
+.project-card-media--contain .project-card-img {
+  object-fit: contain;
 }
 .project-card-fallback {
   display: grid;

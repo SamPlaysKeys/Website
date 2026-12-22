@@ -6,6 +6,9 @@ weight: 40
 status: active
 repo: "https://github.com/SamPlaysKeys/Workspace"
 # TODO: verify primary language/stack and license if applicable
+image: "banner.svg"
+image_alt: "Dark cyberpunk circuit-board banner for AI Workspace: a glowing green human figure labelled YOU and a magenta robot figure labelled AGENT sit on opposite sides with HUD panels ('HUMAN // intent' and 'AGENT // execution'), connected by neon traces to a central ring displaying 'AI WORKSPACE — A CO-CREATION SPACE FOR HUMANS × AGENTS' above a lifecycle footer reading 'START · IDEATE · CONSOLIDATE · TROUBLESHOOT · DOCUMENT · HANDOFF'."
+image_caption: "Banner from the [AI Workspace repository](https://github.com/SamPlaysKeys/Workspace)."
 tags:
   - AI
   - Workflows

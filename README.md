@@ -84,7 +84,7 @@ related:                       # type: post | ai-workspace | repo | slides | vid
 
 Projects live as leaf bundles at `content/current-work/<slug>/index.md` and are listed in `data/projects.yml` (`name`, `slug`, `status` — one of `active`, `planning`, or `researching`) for the sidebar sub-nav.
 
-Each project bundle supports front matter keys: `title`, `description`, `date`, `weight`, `status`, optional `status_note`, `repo`, optional `homepage`, `language`, `license`, `tags`, optional `image` / `image_alt` / `image_caption` (bundle-relative filename processed to responsive WebP; falls back to a themed 16:9 card header when omitted), optional `upstream` (`name`, `url`, `note` for forks), and `links` (`title`, `url`, `type`). Set `draft: true` on a project page to hide it from production builds.
+Each project bundle supports front matter keys: `title`, `description`, `date`, `weight`, `status`, optional `status_note`, `repo`, optional `homepage`, `language`, `license`, `tags`, optional `image` / `image_alt` / `image_caption` (bundle-relative filename; raster images are processed to responsive WebP, SVG covers are served as-is, and omitting it falls back to a themed 16:9 card header), optional `upstream` (`name`, `url`, `note` for forks), and `links` (`title`, `url`, `type`). Set `draft: true` on a project page to hide it from production builds.
 
 Other structural notes:
 
