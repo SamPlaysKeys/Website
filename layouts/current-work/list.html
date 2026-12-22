@@ -1,0 +1,63 @@
+{{ define "main" }}
+<div class="page-banner">
+  <span class="banner-kicker">Projects</span>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<p>{{ . | plainify | truncate 260 }}</p>{{ else }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+</div>
+
+{{ $projects := .RegularPagesRecursive.ByWeight }}
+{{ if gt (len $projects) 0 }}
+  <div class="card-grid entry-grid">
+    {{ range $projects }}
+      {{ $status := lower (default "active" .Params.status) }}
+      {{ $projPage := . }}
+      {{ $imgRes := false }}
+      {{ with .Params.image }}{{ $imgRes = $projPage.Resources.GetMatch . }}{{ end }}
+      <article class="pf-v6-c-card entry-card project-card">
+        {{ if $imgRes }}
+          {{ $card1x := $imgRes.Fill "640x360 Top webp q82" }}
+          {{ $card2x := $imgRes.Fill "960x540 Top webp q84" }}
+          <div class="project-card-media">
+            <img
+              class="project-card-img"
+              src="{{ $card1x.RelPermalink }}"
+              srcset="{{ $card1x.RelPermalink }} 640w, {{ $card2x.RelPermalink }} 960w"
+              sizes="(max-width: 900px) 100vw, 420px"
+              width="{{ $card1x.Width }}"
+              height="{{ $card1x.Height }}"
+              alt=""
+              loading="lazy"
+              decoding="async">
+          </div>
+        {{ else }}
+          {{ $glyph := .Params.language | default (substr .Title 0 2) }}
+          <div class="project-card-media project-card-fallback project-card-fallback--{{ $status }}" aria-hidden="true">
+            <span class="project-card-fallback-glyph">{{ $glyph }}</span>
+          </div>
+        {{ end }}
+        <div class="project-card-top">
+          <span class="project-status-chip status-chip-{{ $status }}">
+            <span class="status-dot status-{{ $status }}" aria-hidden="true"></span>
+            <span>{{ $status | title }}</span>
+          </span>
+          {{ with .Params.status_note }}
+            <span class="project-note-chip">{{ . }}</span>
+          {{ end }}
+          {{ with .Params.language }}
+            <span class="project-lang-chip">{{ . }}</span>
+          {{ end }}
+        </div>
+        <div class="pf-v6-c-card__title">
+          <h2><a href="{{ .RelPermalink | relURL }}">{{ .Title }}</a></h2>
+        </div>
+        <div class="pf-v6-c-card__body">
+          {{ .Description | default (.Summary | plainify | truncate 220) }}
+        </div>
+        <div class="pf-v6-c-card__footer project-card-footer">
+          <span class="talk-card-cta">Project details <span aria-hidden="true">→</span></span>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+{{ end }}
+{{ end }}

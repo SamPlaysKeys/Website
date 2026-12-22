@@ -3,13 +3,14 @@ name: Deploy Hugo site to Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Rebuild hourly so CFP deadlines roll over cleanly.
+    # Note: GitHub Actions automatically pauses scheduled workflows after 60 days
+    # of repository inactivity.
+    - cron: "17 * * * *"
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled]
   workflow_dispatch:
-
-permissions:
-  contents: read
-  issues: read
-  pages: write
-  id-token: write
 
 # This repository uses Git SHA-256; actions/checkout@v4 otherwise initialises a
 # SHA-1 repo and the fetch fails with "mismatched algorithms".
@@ -22,7 +23,19 @@ concurrency:
 
 jobs:
   build:
+    # Ensure issues/schedule/dispatch runs only build and deploy from main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # Least privilege per job instead of a global grant:
+    #  - contents: read  -> actions/checkout (fetch-depth: 0 keeps full history so
+    #                       enableGitInfo can compute accurate lastmod dates)
+    #  - issues: read    -> the CFP page reads `cfp` issues via GH_TOKEN at build time
+    #  - pages: write    -> actions/configure-pages@v5 runs in this job and calls the
+    #                       Pages API; it fails without it
+    permissions:
+      contents: read
+      issues: read
+      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,6 +57,11 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # actions/deploy-pages needs pages: write and an OIDC token (id-token: write)
+    # to verify the artifact origin; nothing else is required here.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
