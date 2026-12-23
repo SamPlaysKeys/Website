@@ -570,7 +570,6 @@ body { color: var(--text); }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   height: var(--footer-height);
   min-height: var(--footer-height);
   padding: 0 0.75rem;
