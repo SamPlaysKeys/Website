@@ -34,6 +34,7 @@
   --muted: var(--pf-t--global--text--color--subtle);
   --border: var(--pf-t--global--border--color--default);
   --shadow: var(--pf-t--global--box-shadow--md);
+  --footer-height: 3.8125rem;
 
   /* Banner colors */
   --banner-a: #12306b;
@@ -567,20 +568,13 @@ body { color: var(--text); }
 .sidebar-webring {
   flex: 0 0 auto;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.75rem 1rem 0.9rem;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--footer-height);
+  min-height: var(--footer-height);
+  padding: 0 0.75rem;
   border-top: 1px solid var(--sidebar-border);
-  text-align: center;
-}
-.sidebar-webring-label {
-  margin: 0;
-  color: var(--nav-muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 .sidebar-webring-link {
   display: inline-flex;
@@ -1285,13 +1279,18 @@ button.cat-chip { cursor: pointer; }
 
 /* Site footer */
 .site-footer {
+  display: flex;
+  align-items: center;
+  height: var(--footer-height);
+  min-height: var(--footer-height);
   border-top: 1px solid var(--border);
   background: var(--panel-bg);
   color: var(--muted);
   font-size: 0.85rem;
-  padding: 1.25rem clamp(1rem, 3vw, 3rem);
+  padding: 0 clamp(1rem, 3vw, 3rem);
 }
 .site-footer-inner {
+  width: 100%;
   max-width: 82rem;
   margin: 0 auto;
   display: flex;
@@ -1313,6 +1312,7 @@ button.cat-chip { cursor: pointer; }
 .site-footer a:hover { color: var(--accent-text-hover); text-decoration: underline; }
 
 @media (max-width: 900px) {
+  :root { --footer-height: 7.375rem; }
   .site-shell { grid-template-columns: 1fr; }
   .shell-header { gap: 0.5rem; padding: 0 0.75rem; }
   .social-links { gap: 0.25rem; }
@@ -1364,8 +1364,6 @@ button.cat-chip { cursor: pointer; }
   .sidebar-avatar-badge svg { width: 0.75rem; height: 0.75rem; }
   .sidebar-profile-tagline { display: none; }
   .sidebar-profile-links { margin-top: 0.3rem; }
-  .sidebar-webring { padding: 0.5rem 0.9rem 0.6rem; }
-  .sidebar-webring-label { display: none; }
 }
 
 @media (max-width: 480px) {
