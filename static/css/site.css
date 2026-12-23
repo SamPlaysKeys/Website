@@ -672,8 +672,6 @@ body { color: var(--text); }
 .pf-v6-c-card__title h3 { font-size: 1.1rem; margin: 0; }
 .pf-v6-c-card__title h2 a,
 .pf-v6-c-card__title h3 a { color: var(--text); text-decoration: none; }
-.pf-v6-c-card__title h2 a:hover,
-.pf-v6-c-card__title h3 a:hover { color: var(--accent-text); }
 .entry-card:not(.cfp-card) .pf-v6-c-card__title a::after {
   content: "";
   position: absolute;
@@ -840,7 +838,7 @@ button.cat-chip { cursor: pointer; }
 .events-timeline-date { font-size: 0.85rem; font-weight: 600; color: var(--accent-text); }
 .events-timeline-title { margin: 0 0 0.25rem; font-size: 1.05rem; }
 .events-timeline-title a { color: var(--text); text-decoration: none; }
-.events-timeline-title a:hover { color: var(--accent-text); text-decoration: underline; }
+.events-timeline-title a:hover { text-decoration: underline; }
 .events-timeline-loc, .events-timeline-talk, .events-timeline-note { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .events-timeline-talk a { color: var(--accent-text); }
 .events-group-heading { font-size: 1rem; margin: 1.25rem 0 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
