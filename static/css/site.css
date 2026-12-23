@@ -1149,7 +1149,7 @@ button.cat-chip { cursor: pointer; }
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 1fr);
   gap: 1.5rem;
-  align-items: center;
+  align-items: start;
 }
 .not-found-banner { margin-bottom: 1.25rem; }
 .uma-bubble {
@@ -1158,6 +1158,7 @@ button.cat-chip { cursor: pointer; }
 .uma-bubble-text { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text); }
 .uma-extra-line { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--accent-text); font-weight: 600; }
 .uma-stage {
+  align-self: start;
   justify-self: center;
   width: 100%;
   max-width: calc(min(75vh, 40rem) * 0.75 + 1.5rem);
@@ -1313,7 +1314,7 @@ button.cat-chip { cursor: pointer; }
   .card-grid { grid-template-columns: 1fr; }
   .speaker-intro,
   .not-found-grid { grid-template-columns: 1fr; }
-  .uma-stage { max-width: 22rem; margin-inline: auto; }
+  .uma-stage { order: -1; max-width: 22rem; margin-inline: auto; }
   .gallery-masonry { columns: 1; }
 }
 
