@@ -138,7 +138,7 @@
 {{ if gt (len $upcoming) 0 }}
   <section class="cfp-group" aria-labelledby="cfp-upcoming-heading">
     <h2 class="section-heading" id="cfp-upcoming-heading">Upcoming ({{ len $upcoming }})</h2>
-    <div class="pf-v6-l-stack">
+    <div class="pf-v6-l-stack pf-m-gutter">
       {{ range sort $upcoming "deadline" "asc" }}
         <article class="pf-v6-c-card pf-m-compact entry-card cfp-card">
           <div class="pf-v6-c-card__title"><h3><a href="{{ .url }}">{{ .title }}</a></h3></div>
@@ -161,7 +161,7 @@
   <section class="cfp-group">
     <details class="cfp-past">
       <summary class="cfp-past-summary">Past / closed ({{ len $past }})</summary>
-      <div class="pf-v6-l-stack cfp-past-list">
+      <div class="pf-v6-l-stack pf-m-gutter cfp-past-list">
         {{ range sort $past "sort_past" "desc" }}
           <article class="pf-v6-c-card pf-m-compact entry-card cfp-card">
             <div class="pf-v6-c-card__title"><h3><a href="{{ .url }}">{{ .title }}</a></h3></div>
