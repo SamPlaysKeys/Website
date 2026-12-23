@@ -108,66 +108,144 @@
   --gallery-placeholder-bg: rgba(232, 98, 26, 0.05);
 }
 
+/* Dark theme: Catppuccin Macchiato (https://catppuccin.com/palette)
+ * Chrome:  Crust #181926 (header) | Mantle #1e2030 (sidebar, 404 mat) | Surface0 #363a4f (active nav, panels/cards)
+ * Content: Base #24273a (page bg, card title strip) | Surface1 #494d64 (borders) | Surface2 #5b6078 (control borders)
+ * Text:    Text #cad3f5 (primary) | Subtext1 #b8c0e0 (muted/nav) | Subtext0 #a5adcb (nav-muted)
+ * Accents: Peach #f5a97f / Rosewater #f4dbd6 (brand/hover) | Teal #8bd5ca (cards) | Mauve #c6a0f6 (cards) | Sky #91d7e3 (focus)
+ * Badges:  Crust #181926 + 18% Macchiato hue tints (>=5.1:1 with Red, Blue, Green, Mauve, Yellow, Sky, Teal, Subtext1)
+ */
 html.pf-v6-theme-dark {
-  --accent: #ff9a55;
-  --accent-strong: #ff8a4c;
-  --accent-text: #ff8a4c;
-  --accent-text-hover: #ff9a55;
-  --on-accent: #1f1f1f;
+  /* PatternFly dark theme source & semantic tokens */
+  --pf-t--global--dark--background--color--100: #24273a;
+  --pf-t--global--dark--background--color--200: #363a4f;
+  --pf-t--global--dark--background--color--300: #494d64;
+  --pf-t--global--dark--background--color--500: rgba(24, 25, 38, 0.80);
+  --pf-t--global--dark--background--color--600: rgba(184, 192, 224, 0.14);
+  --pf-t--global--dark--background--color--700: rgba(184, 192, 224, 0.22);
+  --pf-t--global--dark--border--color--50: #363a4f;
+  --pf-t--global--dark--border--color--100: #494d64;
+  --pf-t--global--dark--border--color--200: #5b6078;
+  --pf-t--global--dark--border--color--300: #6e738d;
+  --pf-t--global--dark--text--color--100: #cad3f5;
+  --pf-t--global--dark--text--color--200: #b8c0e0;
+  --pf-t--global--dark--text--color--300: #181926;
+  --pf-t--global--dark--icon--color--100: #cad3f5;
+  --pf-t--global--dark--icon--color--200: #b8c0e0;
+  --pf-t--global--dark--icon--color--300: #181926;
+  --pf-t--global--dark--box-shadow--color--100: rgba(24, 25, 38, 0.55);
+  --pf-t--global--dark--box-shadow--color--200: rgba(24, 25, 38, 0.70);
+  --pf-t--global--background--color--primary--default: #363a4f;
+  --pf-t--global--background--color--primary--hover: #494d64;
+  --pf-t--global--background--color--primary--clicked: #494d64;
+  --pf-t--global--background--color--secondary--default: #24273a;
+  --pf-t--global--background--color--secondary--hover: #363a4f;
+  --pf-t--global--background--color--secondary--clicked: #363a4f;
+  --pf-t--global--background--color--tertiary--default: rgba(184, 192, 224, 0.14);
+  --pf-t--global--background--color--control--default: #494d64;
+  --pf-t--global--background--color--striped--row--default: rgba(30, 32, 48, 0.55);
+  --pf-t--global--text--color--regular: #cad3f5;
+  --pf-t--global--text--color--subtle: #b8c0e0;
+  --pf-t--global--text--color--inverse: #181926;
+  --pf-t--global--border--color--default: #494d64;
+  --pf-t--global--border--color--subtle: #494d64;
+  --pf-t--global--border--color--control--default: #5b6078;
+  --pf-t--global--border--color--on-secondary: #5b6078;
 
-  --header-bg: #070c16;
-  --brand-mark-bg: #e2e8f0;
-  --sidebar-bg: #0d1421;
-  --sidebar-active: #1b2a42;
-  --banner-a: #1e3a8a;
-  --banner-b: #115e59;
-  --focus-ring: #7dd3fc;
+  /* Site accents */
+  --accent: #f5a97f;
+  --accent-strong: #f5a97f;
+  --accent-text: #f5a97f;
+  --accent-text-hover: #f4dbd6;
+  --on-accent: #181926;
+  --accent-pink: #f5bde6;
+  --teal: #8bd5ca;
+  --purple-accent: #c6a0f6;
 
-  --badge-security-bg: rgba(248, 113, 113, 0.18);
-  --badge-security-fg: #fecaca;
-  --badge-development-bg: rgba(96, 165, 250, 0.18);
-  --badge-development-fg: #bfdbfe;
-  --badge-infrastructure-bg: rgba(52, 211, 153, 0.18);
-  --badge-infrastructure-fg: #a7f3d0;
-  --badge-ai-bg: rgba(167, 139, 250, 0.2);
-  --badge-ai-fg: #ddd6fe;
-  --badge-todo-bg: rgba(251, 191, 36, 0.18);
-  --badge-todo-fg: #fde68a;
-  --badge-submitted-bg: rgba(96, 165, 250, 0.18);
-  --badge-submitted-fg: #bfdbfe;
-  --badge-accepted-bg: rgba(52, 211, 153, 0.18);
-  --badge-accepted-fg: #a7f3d0;
-  --badge-declined-bg: rgba(148, 163, 184, 0.2);
-  --badge-declined-fg: #e2e8f0;
+  /* Shell chrome */
+  --header-bg: #181926;
+  --header-text: #cad3f5;
+  --header-link: #b8c0e0;
+  --header-btn-color: #cad3f5;
+  --header-border: #363a4f;
+  --brand-mark-bg: #cad3f5;
+  --brand-mark-border: #494d64;
+  --sidebar-bg: #1e2030;
+  --sidebar-active: #363a4f;
+  --sidebar-border: #363a4f;
+  --sidebar-hover: rgba(54, 58, 79, 0.6);
+  --sidebar-active-glow: rgba(245, 169, 127, 0.16);
+  --nav-text: #b8c0e0;
+  --nav-muted: #a5adcb;
+  --scrim-bg: rgba(24, 25, 38, 0.72);
 
-  /* Related-item type chip palettes (dark theme, >=4.5:1 text) */
-  --badge-related-post-bg: rgba(96, 165, 250, 0.18);
-  --badge-related-post-fg: #bfdbfe;
-  --badge-related-ai-bg: rgba(167, 139, 250, 0.2);
-  --badge-related-ai-fg: #ddd6fe;
-  --badge-related-repo-bg: rgba(52, 211, 153, 0.18);
-  --badge-related-repo-fg: #a7f3d0;
-  --badge-related-slides-bg: rgba(251, 191, 36, 0.18);
-  --badge-related-slides-fg: #fde68a;
-  --badge-related-video-bg: rgba(248, 113, 113, 0.18);
-  --badge-related-video-fg: #fecaca;
-  --badge-related-article-bg: rgba(34, 211, 238, 0.16);
-  --badge-related-article-fg: #a5f3fc;
-  --badge-related-tool-bg: rgba(45, 212, 191, 0.16);
-  --badge-related-tool-fg: #99f6e4;
-  --badge-related-other-bg: rgba(148, 163, 184, 0.2);
-  --badge-related-other-fg: #e2e8f0;
+  /* Banner (Mantle -> Surface0 so Text copy stays >= 7.5:1) */
+  --banner-a: #1e2030;
+  --banner-b: #363a4f;
+  --banner-text: #cad3f5;
+  --banner-body: #b8c0e0;
+  --banner-kicker: #f5a97f;
+  --banner-glow: rgba(245, 169, 127, 0.16);
+  --banner-btn-border: rgba(202, 211, 245, 0.55);
+  --banner-btn-hover: rgba(202, 211, 245, 0.12);
+
+  /* Focus rings */
+  --focus-ring: #91d7e3;
+  --focus-ring-chrome: #91d7e3;
+
+  /* Status dots */
+  --status-dot-default: #a5adcb;
+  --status-dot-active: #a6da95;
+  --status-dot-planning: #eed49f;
+  --status-dot-researching: #c6a0f6;
+
+  /* Badge palettes (Crust #181926 + 18% Macchiato hue; >=5.1:1 on all surfaces) */
+  --badge-security-bg: color-mix(in srgb, #ed8796 18%, #181926);
+  --badge-security-fg: #ed8796;
+  --badge-development-bg: color-mix(in srgb, #8aadf4 18%, #181926);
+  --badge-development-fg: #8aadf4;
+  --badge-infrastructure-bg: color-mix(in srgb, #a6da95 18%, #181926);
+  --badge-infrastructure-fg: #a6da95;
+  --badge-ai-bg: color-mix(in srgb, #c6a0f6 18%, #181926);
+  --badge-ai-fg: #c6a0f6;
+  --badge-todo-bg: color-mix(in srgb, #eed49f 18%, #181926);
+  --badge-todo-fg: #eed49f;
+  --badge-submitted-bg: color-mix(in srgb, #8aadf4 18%, #181926);
+  --badge-submitted-fg: #8aadf4;
+  --badge-accepted-bg: color-mix(in srgb, #a6da95 18%, #181926);
+  --badge-accepted-fg: #a6da95;
+  --badge-declined-bg: color-mix(in srgb, #b8c0e0 18%, #181926);
+  --badge-declined-fg: #b8c0e0;
+
+  /* Related-item type chip palettes (dark theme, >=5.1:1) */
+  --badge-related-post-bg: color-mix(in srgb, #8aadf4 18%, #181926);
+  --badge-related-post-fg: #8aadf4;
+  --badge-related-ai-bg: color-mix(in srgb, #c6a0f6 18%, #181926);
+  --badge-related-ai-fg: #c6a0f6;
+  --badge-related-repo-bg: color-mix(in srgb, #a6da95 18%, #181926);
+  --badge-related-repo-fg: #a6da95;
+  --badge-related-slides-bg: color-mix(in srgb, #eed49f 18%, #181926);
+  --badge-related-slides-fg: #eed49f;
+  --badge-related-video-bg: color-mix(in srgb, #ed8796 18%, #181926);
+  --badge-related-video-fg: #ed8796;
+  --badge-related-article-bg: color-mix(in srgb, #91d7e3 18%, #181926);
+  --badge-related-article-fg: #91d7e3;
+  --badge-related-tool-bg: color-mix(in srgb, #8bd5ca 18%, #181926);
+  --badge-related-tool-fg: #8bd5ca;
+  --badge-related-other-bg: color-mix(in srgb, #b8c0e0 18%, #181926);
+  --badge-related-other-fg: #b8c0e0;
 
   /* Project fallback card header tokens (dark) */
-  --project-fallback-a: rgba(30, 58, 138, 0.35);
-  --project-fallback-b: rgba(17, 94, 89, 0.35);
-  --project-fallback-fg: #cbd5e1;
+  --project-fallback-a: rgba(138, 173, 244, 0.16);
+  --project-fallback-b: rgba(139, 213, 202, 0.18);
+  --project-fallback-fg: #cad3f5;
 
-  --uma-art-bg: #182235;
-  --uma-hotspot-hover-bg: rgba(255, 154, 85, 0.2);
-  --uma-hotspot-hover-border: rgba(255, 154, 85, 0.7);
-  --uma-sparkle-glow: rgba(255, 154, 85, 0.65);
-  --gallery-placeholder-bg: rgba(255, 154, 85, 0.06);
+  /* 404 & gallery tokens */
+  --uma-art-bg: #1e2030;
+  --uma-hotspot-hover-bg: rgba(245, 169, 127, 0.20);
+  --uma-hotspot-hover-border: rgba(245, 169, 127, 0.75);
+  --uma-sparkle-glow: rgba(245, 169, 127, 0.65);
+  --gallery-placeholder-bg: rgba(245, 169, 127, 0.08);
 }
 
 :root, html.pf-v6-theme-dark {
@@ -576,14 +654,13 @@ body { color: var(--text); }
 .pf-v6-c-card {
   background: var(--panel-bg);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
+  border-top: 3px solid var(--teal);
   border-radius: 0.65rem;
   padding: 1.25rem;
   box-shadow: var(--shadow);
 }
 .entry-card { position: relative; }
-.entry-grid .pf-v6-c-card:nth-child(3n+2) { border-top-color: var(--teal); }
-.entry-grid .pf-v6-c-card:nth-child(3n+3) { border-top-color: var(--purple-accent); }
+.entry-grid .pf-v6-c-card:nth-child(even) { border-top-color: var(--purple-accent); }
 .pf-v6-c-card__title {
   margin: -1.25rem -1.25rem 1rem;
   padding: 0.85rem 1.25rem;
@@ -595,8 +672,6 @@ body { color: var(--text); }
 .pf-v6-c-card__title h3 { font-size: 1.1rem; margin: 0; }
 .pf-v6-c-card__title h2 a,
 .pf-v6-c-card__title h3 a { color: var(--text); text-decoration: none; }
-.pf-v6-c-card__title h2 a:hover,
-.pf-v6-c-card__title h3 a:hover { color: var(--accent-text); }
 .entry-card:not(.cfp-card) .pf-v6-c-card__title a::after {
   content: "";
   position: absolute;
@@ -763,7 +838,7 @@ button.cat-chip { cursor: pointer; }
 .events-timeline-date { font-size: 0.85rem; font-weight: 600; color: var(--accent-text); }
 .events-timeline-title { margin: 0 0 0.25rem; font-size: 1.05rem; }
 .events-timeline-title a { color: var(--text); text-decoration: none; }
-.events-timeline-title a:hover { color: var(--accent-text); text-decoration: underline; }
+.events-timeline-title a:hover { text-decoration: underline; }
 .events-timeline-loc, .events-timeline-talk, .events-timeline-note { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .events-timeline-talk a { color: var(--accent-text); }
 .events-group-heading { font-size: 1rem; margin: 1.25rem 0 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -1074,16 +1149,16 @@ button.cat-chip { cursor: pointer; }
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 1fr);
   gap: 1.5rem;
-  align-items: center;
+  align-items: start;
 }
 .not-found-banner { margin-bottom: 1.25rem; }
 .uma-bubble {
-  border-top-color: var(--accent);
   position: relative;
 }
 .uma-bubble-text { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text); }
 .uma-extra-line { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--accent-text); font-weight: 600; }
 .uma-stage {
+  align-self: start;
   justify-self: center;
   width: 100%;
   max-width: calc(min(75vh, 40rem) * 0.75 + 1.5rem);
@@ -1239,7 +1314,7 @@ button.cat-chip { cursor: pointer; }
   .card-grid { grid-template-columns: 1fr; }
   .speaker-intro,
   .not-found-grid { grid-template-columns: 1fr; }
-  .uma-stage { max-width: 22rem; margin-inline: auto; }
+  .uma-stage { order: -1; max-width: 22rem; margin-inline: auto; }
   .gallery-masonry { columns: 1; }
 }
 

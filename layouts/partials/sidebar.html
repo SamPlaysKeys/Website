@@ -63,9 +63,13 @@
       <li><a class="nav-link {{ if eq $rel "/current-work/" }}is-active{{ end }}" {{ if eq $rel "/current-work/" }}aria-current="page"{{ end }} href="{{ "/current-work/" | relURL }}">All projects</a></li>
       {{ with .Site.Data.projects }}
         {{ range . }}
+          {{ $proj := . }}
           {{ $projPath := printf "/current-work/%s/" .slug }}
-          {{ $activeProj := eq $rel $projPath }}
-          <li><a class="nav-link {{ if $activeProj }}is-active{{ end }}" {{ if $activeProj }}aria-current="page"{{ end }} href="{{ $projPath | relURL }}"><span class="status-dot status-{{ .status }}" aria-hidden="true"></span>{{ .name }}<span class="pf-v6-screen-reader"> ({{ .status }})</span></a></li>
+          {{/* GetPage still returns draft pages with an empty RelPermalink unless built (e.g. with -D); keep sidebar in sync with published project cards. */}}
+          {{ with site.GetPage (printf "/current-work/%s" .slug) }}{{ if .RelPermalink }}
+            {{ $activeProj := eq $rel $projPath }}
+            <li><a class="nav-link {{ if $activeProj }}is-active{{ end }}" {{ if $activeProj }}aria-current="page"{{ end }} href="{{ $projPath | relURL }}"><span class="status-dot status-{{ $proj.status }}" aria-hidden="true"></span>{{ $proj.name }}<span class="pf-v6-screen-reader"> ({{ $proj.status }})</span></a></li>
+          {{ end }}{{ end }}
         {{ end }}
       {{ end }}
     </ul>
