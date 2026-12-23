@@ -2,6 +2,7 @@
 title: "IP WHOIS Lookup Tool"
 description: "A python command-line tool for looking up WHOIS information"
 date: 2025-01-01 # TODO: verify project start/release date
+draft: true # Drafted/hidden from published site for now
 weight: 30
 status: active
 status_note: "Being revamped"

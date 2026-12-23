@@ -4,4 +4,4 @@ description: "Open-source tools, Obsidian plugins, and AI workflows I’m active
 draft: false
 ---
 
-Here’s what I’m actively building and maintaining right now — from multi-agent orchestration for OpenCode and my Upstream First AI workspace, to an Obsidian plugin revamp and a Python CLI tool getting a refresh.
+Here’s what I’m actively building and maintaining right now — multi-agent orchestration for OpenCode, my Upstream First AI workspace, and an Obsidian plugin revamp.

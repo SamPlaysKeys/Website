@@ -7,9 +7,6 @@
 - name: "Folder Note Revamped"
   slug: obsidian-folder-note-revamped
   status: active
-- name: "IP WHOIS Tool"
-  slug: ip-whois-tool
-  status: active
 - name: "AI Workspace"
   slug: ai-workspace
   status: active
