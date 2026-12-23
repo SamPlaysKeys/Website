@@ -576,14 +576,13 @@ body { color: var(--text); }
 .pf-v6-c-card {
   background: var(--panel-bg);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
+  border-top: 3px solid var(--teal);
   border-radius: 0.65rem;
   padding: 1.25rem;
   box-shadow: var(--shadow);
 }
 .entry-card { position: relative; }
-.entry-grid .pf-v6-c-card:nth-child(3n+2) { border-top-color: var(--teal); }
-.entry-grid .pf-v6-c-card:nth-child(3n+3) { border-top-color: var(--purple-accent); }
+.entry-grid .pf-v6-c-card:nth-child(even) { border-top-color: var(--purple-accent); }
 .pf-v6-c-card__title {
   margin: -1.25rem -1.25rem 1rem;
   padding: 0.85rem 1.25rem;
@@ -1078,7 +1077,6 @@ button.cat-chip { cursor: pointer; }
 }
 .not-found-banner { margin-bottom: 1.25rem; }
 .uma-bubble {
-  border-top-color: var(--accent);
   position: relative;
 }
 .uma-bubble-text { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text); }
