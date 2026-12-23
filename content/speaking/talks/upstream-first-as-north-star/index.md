@@ -1,6 +1,6 @@
 ---
 title: "Upstream First As North Star: Building An AI Workspace That Ships Outward"
-description: "How an AI co-creation workspace built around an Upstream First philosophy turns everyday experimentation into reusable open-source artifacts that ship cleanly into downstream environments."
+description: "How an AI co-creation workspace built around an Upstream First philosophy turns everyday experimentation into reusable open-source artifacts that move into downstream environments without rework."
 date: 2027-01-21
 publishDate: 2026-12-22 # Allows publishing before the 2027-01-21 event date without enabling global buildFuture
 weight: 70
@@ -36,4 +36,4 @@ related:
 ---
 
 <!-- TODO: Sam to rewrite in your own words -->
-A look at building a personal co-creation workspace for AI coding assistants around an **Upstream First** philosophy: authoring, refining, and validating general-purpose examples, reusable artifacts, modules, and documentation in the open first, then pulling them into target environments as clean standard deliverables to reduce technical debt and speed up delivery across engagements. Grounded in shared AI collaboration conventions and inspired by Henry Hellbusch's foundational `my-ai-workspace` patterns.
+A session on building a personal co-creation workspace for AI coding assistants around an Upstream First philosophy: authoring, refining, and validating general-purpose examples, reusable artifacts, modules, and documentation in the open first, then pulling them into target environments as clean standard deliverables to reduce technical debt and speed up delivery across engagements. It follows shared AI collaboration conventions and draws on Henry Hellbusch's `my-ai-workspace` patterns.

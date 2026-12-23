@@ -19,7 +19,7 @@ related:
   - type: repo
     title: "FromBurdenToSolution"
     url: "https://github.com/SamPlaysKeys/FromBurdenToSolution"
-    description: "A presentation discussing methods of effectively communicating Multifactor Authentication concepts."
+    description: "A presentation on methods of communicating Multifactor Authentication concepts."
 ---
 
-MFA adoption stalls when it is framed as a chore. This session flips the script with practical ways to talk about multi-factor authentication that earn buy-in from non-technical users and make rollouts stick.
+MFA adoption stalls when it is framed as a chore. This session offers practical ways to talk about multi-factor authentication that earn buy-in from non-technical users and make rollouts stick.

@@ -1,6 +1,6 @@
 ---
 title: "Horse-girl Harness: Proofs For AI Development, Inspired By Comedy"
-description: "A comedy-inspired session on proofs for AI development and the guardrails that keep generative systems on course."
+description: "A comedy-inspired session on proofs for AI development and the guardrails that keep generative systems safe."
 date: 2026-01-01 # TODO: update date to last delivered / created date
 weight: 60
 area: ai
@@ -24,4 +24,4 @@ related:
     description: "A co-creation space for working with AI coding assistants."
 ---
 
-A comedy-inspired session on proofs for AI development and the guardrails that keep generative systems on course.
+A comedy-inspired session on proofs for AI development and the guardrails that keep generative systems safe.

@@ -5,9 +5,9 @@ draft: false
 bio: |
   Sam Fleming is an OpenShift & AI Consultant at Red Hat who independently consults on multifactor
   authentication and user training methodologies. He works across every level of the
-  technical stack and with stakeholders of every technical level. Before his technical
+  technical stack. Before his technical
   career, he crafted sales strategies for clients including Google, T-Mobile, and Grubhub.
-  Away from the keyboard, he competes and teaches West Coast Swing across the country.
+  Outside of work, he competes and teaches West Coast Swing across the country.
 topics:
   - Multifactor Authentication
   - Personal Cyber Security

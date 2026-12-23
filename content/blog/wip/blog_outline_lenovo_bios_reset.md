@@ -22,15 +22,15 @@ status: draft
 - External keyboard/mouse (if OS/BIOS is inaccessible).
 - Power adapter/unplugging the machine.
 
-## Method 1: Software-Based Reset (Within UEFI Menu)
+## Method 1: Software-based reset (within UEFI menu)
 *Best for: Misconfigurations where you still have BIOS access.*
-- **How to enter UEFI/BIOS:** (e.g., pressing `F1` during startup).
+- **How to enter UEFI/BIOS:** (for example, pressing `F1` during startup).
 - **Navigating the Menu:**
     - Locating the "Configuration" or "Exit" tab.
     - Finding the "Load Setup Defaults" or "Restore Factory Defaults" option.
 - **Saving Changes:** The importance of "Save and Exit" (F10).
 
-## Method 2: Hardware Reset (Clearing CMOS)
+## Method 2: Hardware reset (clearing CMOS)
 *Best for: Forgotten passwords or when the system won't boot into BIOS.*
 - **Preparation:** Disconnecting power and grounding yourself.
 - **The CMOS Battery Method:**
@@ -41,11 +41,11 @@ status: draft
     - Locating the CLR_CMOS jumper on the motherboard.
     - The process of shorting/moving the jumper.
 
-## Method 3: Dealing with BIOS Supervisor Passwords
+## Method 3: Dealing with BIOS supervisor passwords
 - Note: Clearing CMOS often *does not* remove a Supervisor Password on modern ThinkPads/ThinkMinis due to security features.
 - Mention Lenovo's official support/recovery paths for enterprise-level security.
 
-## Troubleshooting Common Reset Issues
+## Troubleshooting common reset issues
 - **Issue:** System still prompts for password after CMOS reset.
 - **Issue:** Boot order is lost after reset (How to fix: re-configure boot priority).
 - **Issue:** System fails to POST after hardware reset (Troubleshooting power/RAM).

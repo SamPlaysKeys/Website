@@ -1,6 +1,6 @@
 ---
 title: "UMA OS (Umamusume Multi-Agent Orchestration System)"
-description: "A high-speed, Umamusume-themed agent coordination architecture engineered for OpenCode."
+description: "A high-speed, Umamusume-themed agent coordination architecture built for OpenCode."
 date: 2026-01-01 # TODO: verify project start/release date
 weight: 10
 status: active
@@ -28,12 +28,12 @@ links:
     type: talk
 ---
 
-A high-speed, Umamusume-themed agent coordination architecture engineered for [OpenCode](https://opencode.ai) — the multi-agent setup I use for my own AI-assisted engineering workflows.
+A high-speed, Umamusume-themed agent coordination architecture built for [OpenCode](https://opencode.ai). It is the multi-agent setup I use for my own AI-assisted engineering workflows.
 
-## What’s in the project
+## What's in the project
 
-- **Seven specialized OpenCode agents:** Primary orchestrators (`symboli`, `tracen-lounge`) and five specialists (`spe-chan`, `super-creek`, `tachyon`, `biwa`, `golshi`) with explicit tool permissions and delegation boundaries.
-- **Capability-tiered model config (`uma-config.yaml`):** Decouples agent personas from provider presets (`configure.py` writes local overrides to `~/.config/opencode/opencode.jsonc`).
-- **Live model & local decision-server discovery (`model-roster`):** Queries active models and local LM Studio / StartLux decision endpoints via Python scripts.
-- **Native OpenCode V2 plugin (`opencode-uma-os`):** Injects context hooks, exposes `set_uma_model`, and renders a Solid JSX status ticker in the TUI.
-- **Symlink or copy installer (`./install.sh`):** Deploys agents, skills, slash commands (`/help-uma-os`, `/uma-model`), and the compiled plugin into `~/.config/opencode/`.
+- **Seven specialized OpenCode agents.** Primary orchestrators `symboli` and `tracen-lounge`, five specialists `spe-chan`, `super-creek`, `tachyon`, `biwa`, and `golshi`, all with explicit tool permissions and delegation boundaries.
+- **Capability-tiered model config `uma-config.yaml`.** Decouples agent personas from provider presets. `configure.py` writes local overrides to `~/.config/opencode/opencode.jsonc`.
+- **Live model and local decision-server discovery `model-roster`.** Queries active models and local LM Studio or StartLux decision endpoints via Python scripts.
+- **Native OpenCode V2 plugin `opencode-uma-os`.** Injects context hooks, exposes `set_uma_model`, and renders a Solid JSX status ticker in the TUI.
+- **Symlink or copy installer `./install.sh`.** Deploys agents, skills, slash commands `/help-uma-os` and `/uma-model`, and the compiled plugin into `~/.config/opencode/`.

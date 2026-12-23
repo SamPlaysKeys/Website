@@ -25,11 +25,11 @@ links:
     type: repo
 ---
 
-A personal workspace for brainstorming, planning, troubleshooting, and building — with AI collaboration conventions baked in.
+A personal workspace for brainstorming, planning, troubleshooting, and building, with AI collaboration conventions built in.
 
 ## Upstream First philosophy
 
-Rather than building custom, isolated solutions directly inside client or downstream environments, this workspace treats open-source publication as the starting line: general-purpose examples, reusable artifacts, modules, and documentation are authored, refined, and validated in the open first, then pulled down into target environments as clean standard deliverables.
+Rather than building custom, isolated solutions directly inside client or downstream environments, this workspace starts with open-source publication. It authors, refines, and validates general-purpose examples, reusable artifacts, modules, and documentation in the open first, then pulls them into target environments as clean standard deliverables.
 
 ## Acknowledgments
 

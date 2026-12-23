@@ -1,16 +1,16 @@
 ---
-title: "OpenShell Gateway + Podman on macOS — Brew Service Fix"
+title: "Brew service fix for OpenShell Gateway and Podman on macOS"
 date: 2026-12-21
 draft: true
 type: Idea
 status: draft
 ---
 
-# OpenShell Gateway + Podman on macOS — Brew Service Fix
+# Brew service fix for OpenShell Gateway and Podman on macOS
 
 ## Symptoms
 
-`brew services list` shows `openshell error 1`. The error log (`/opt/homebrew/var/log/openshell/openshell-gateway.err.log`) contains:
+`brew services list` shows `openshell error 1`. The error log at `/opt/homebrew/var/log/openshell/openshell-gateway.err.log` contains:
 
 ```
 configuration error: no compute driver configured and auto-detection found no suitable driver
@@ -22,7 +22,7 @@ or after setting the driver env var:
 failed to create compute runtime: connection error: ...podman.sock: No such file or directory
 ```
 
-## Root Cause (Two Layers)
+## Root cause, in two layers
 
 ### Layer 1: Missing `OPENSHELL_DRIVERS`
 
@@ -30,7 +30,7 @@ OpenShell's brew LaunchAgent inherits **zero environment** from your shell. It d
 
 ### Layer 2: Stale Podman Socket
 
-Podman on macOS 6.x connects to its Linux VM via SSH. The local API socket lives in a macOS temp directory (`/var/folders/...`) that gets cleaned on reboot or by the system. The symlink at `~/.local/share/containers/podman/machine/podman.sock` becomes a dead link.
+Podman on macOS 6.x connects to its Linux VM via SSH. The local API socket lives in a macOS temp directory under `/var/folders/...`, which gets cleaned on reboot or by the system. The symlink at `~/.local/share/containers/podman/machine/podman.sock` becomes a dead link.
 
 ## Fix
 
@@ -41,9 +41,9 @@ mkdir -p ~/.config/openshell
 echo 'OPENSHELL_DRIVERS=podman' > ~/.config/openshell/gateway.env
 ```
 
-This is sourced automatically by `openshell-gateway-homebrew-service` (lines 12–18 of the script).
+The `openshell-gateway-homebrew-service` script sources it automatically, in lines 12 to 18 of the script.
 
-### 2. Restart the podman machine (recreates socket)
+### 2. Restart the podman machine to recreate the socket
 
 ```sh
 podman machine stop && podman machine start
@@ -75,7 +75,7 @@ Server listening address=127.0.0.1:17670
 - **After every macOS reboot or `/tmp` cleanup:** run `podman machine start` then `brew services restart openshell`.
 - **The `gateway.env` file only needs to be created once.** It persists across reboots.
 - If you switch to Docker later, change the value to `OPENSHELL_DRIVERS=docker` in that same file.
-- The podman socket path can be overridden with `OPENSHELL_PODMAN_SOCKET` if needed (check `podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}'`).
+- The podman socket path can be overridden with `OPENSHELL_PODMAN_SOCKET` if needed. Check `podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}'` to find the current path.
 
 ## One-liner to confirm the full chain
 
@@ -84,4 +84,4 @@ test -S ~/.local/share/containers/podman/machine/podman.sock && \
   curl --unix-socket ~/.local/share/containers/podman/machine/podman.sock http://localhost/_ping
 ```
 
-Should return `OK`.
+It should return `OK`.
