@@ -78,7 +78,7 @@
       <li><a class="nav-link" href="{{ "/speaking/" | relURL }}#photos">On stage</a></li>
       <li><a class="nav-link" href="{{ "/speaking/" | relURL }}#topics">Topics</a></li>
       <li><a class="nav-link" href="{{ "/speaking/" | relURL }}#invite">Invite me</a></li>
-      <li><a class="nav-link {{ if eq $rel "/speaking/cfp/" }}is-active{{ end }}" {{ if eq $rel "/speaking/cfp/" }}aria-current="page"{{ end }} href="{{ "/speaking/cfp/" | relURL }}">Open CFPs</a></li>
+      <li><a class="nav-link {{ if eq $rel "/speaking/cfp/" }}is-active{{ end }}" {{ if eq $rel "/speaking/cfp/" }}aria-current="page"{{ end }} href="{{ "/speaking/cfp/" | relURL }}">Open CFPs<span aria-hidden="true">↗</span></a></li>
     </ul>
   {{ end }}
   </div>
