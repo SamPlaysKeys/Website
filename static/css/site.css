@@ -279,6 +279,7 @@ body { color: var(--text); }
 .social-link:focus-visible,
 .sidebar-profile-name:focus-visible,
 .sidebar-social-link:focus-visible,
+.sidebar-webring-link:focus-visible,
 .shell-brand:focus-visible,
 .shell-header .pf-v6-c-button:focus-visible {
   outline: 2px solid var(--focus-ring-chrome);
@@ -563,6 +564,44 @@ body { color: var(--text); }
 .status-active { background: var(--status-dot-active); }
 .status-planning { background: var(--status-dot-planning); }
 .status-researching { background: var(--status-dot-researching); }
+.sidebar-webring {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem 0.9rem;
+  border-top: 1px solid var(--sidebar-border);
+  text-align: center;
+}
+.sidebar-webring-label {
+  margin: 0;
+  color: var(--nav-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sidebar-webring-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  min-height: 2.25rem;
+  border-radius: 0.35rem;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+.sidebar-webring-link img {
+  display: block;
+  width: 88px;
+  height: 31px;
+  image-rendering: pixelated;
+  border-radius: 0.15rem;
+}
+.sidebar-webring-link:hover {
+  opacity: 0.92;
+  transform: scale(1.04);
+}
 .sidebar-scrim { display: none; }
 
 /* Main content column (footer sits outside <main> inside .shell-content). */
@@ -1325,6 +1364,8 @@ button.cat-chip { cursor: pointer; }
   .sidebar-avatar-badge svg { width: 0.75rem; height: 0.75rem; }
   .sidebar-profile-tagline { display: none; }
   .sidebar-profile-links { margin-top: 0.3rem; }
+  .sidebar-webring { padding: 0.5rem 0.9rem 0.6rem; }
+  .sidebar-webring-label { display: none; }
 }
 
 @media (max-width: 480px) {
@@ -1345,11 +1386,13 @@ button.cat-chip { cursor: pointer; }
   .gallery-link img,
   .uma-stage,
   .uma-wrench-hotspot,
-  .uma-wrench-hotspot::after {
+  .uma-wrench-hotspot::after,
+  .sidebar-webring-link {
     transition: none;
     animation: none;
   }
-  .uma-stage:hover {
+  .uma-stage:hover,
+  .sidebar-webring-link:hover {
     transform: none;
   }
 }
