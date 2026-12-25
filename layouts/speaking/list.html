@@ -228,7 +228,7 @@
         <div class="pf-v6-c-card__footer talk-card-meta">
           {{ with (partial "talk-duration.html" .) }}<span>{{ . }}</span>{{ end }}
           {{ with .Params.level }}<span>{{ . }}</span>{{ end }}
-          <span class="talk-card-cta">Talk details <span aria-hidden="true">→</span></span>
+          <a class="talk-card-cta" href="{{ .RelPermalink | relURL }}">Talk details <span aria-hidden="true">→</span></a>
         </div>
       </article>
     {{ end }}

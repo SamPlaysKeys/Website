@@ -816,7 +816,14 @@ button.cat-chip { cursor: pointer; }
   font-size: 0.8rem;
   color: var(--muted);
 }
-.talk-card-cta { margin-left: auto; color: var(--accent-text); font-weight: 600; }
+.talk-card-cta {
+  margin-left: auto;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.talk-card-cta:hover,
+.talk-card-cta:focus-visible { text-decoration: underline; }
 .talks-filter-status { color: var(--muted); font-size: 0.88rem; }
 .talk-filter-bar { margin-bottom: 1.15rem; }
 .talk-with { color: var(--muted); font-size: 0.82rem; margin: 0 0 0.5rem; }
